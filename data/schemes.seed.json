@@ -1,0 +1,2178 @@
+[
+  {
+    "name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+    "slug": "national-means-cum-merit-scholarship-scheme",
+    "category": "Education and scholarships",
+    "description": "Scholarship for meritorious students of economically weaker families, to reduce dropout after Class 8.",
+    "amount": "₹12,000 per year (Class 9 to 12)",
+    "deadline": null,
+    "targetGroups": [
+      "Student"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "₹12,000 per year (₹1,000 per month) paid directly to your bank account",
+      "Runs from Class 9 to Class 12 (4 years), subject to renewal conditions",
+      "About 1 lakh fresh scholarships are awarded every year"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Income certificate (family income up to ₹3.5 lakh a year)",
+      "Previous class marksheet",
+      "Caste certificate (if SC/ST)",
+      "School bonafide certificate",
+      "Bank passbook"
+    ],
+    "applicationSteps": [
+      "Appear in your State/UT selection test (held at Class 8 stage)",
+      "Register on the National Scholarship Portal (scholarships.gov.in)",
+      "Select NMMSS and fill the application form",
+      "Upload documents and submit",
+      "School and State nodal officers verify; money comes by DBT"
+    ],
+    "officialUrl": "https://dsel.education.gov.in/scheme/nmmss",
+    "keywords": [
+      "nmms",
+      "nmmss",
+      "scholarship",
+      "class",
+      "8",
+      "chhatravritti",
+      "student",
+      "merit"
+    ],
+    "faq": [
+      {
+        "question": "Is there an exam?",
+        "answer": "Yes. Each State/UT conducts its own selection test at Class 8 stage."
+      },
+      {
+        "question": "Where do I apply?",
+        "answer": "On the National Scholarship Portal. Your State education department announces the dates."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "educationLevel",
+        "operator": "IN",
+        "valueList": [
+          "Class 8",
+          "Class 9 to 11"
+        ],
+        "isMandatory": true,
+        "description": "Studying in Class 8 (selection test) or Class 9 onwards (renewal)"
+      },
+      {
+        "criterionKey": "annualFamilyIncome",
+        "operator": "LTE",
+        "valueMax": 350000,
+        "isMandatory": true,
+        "description": "Annual family income up to ₹3,50,000"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Studying in a government, government-aided or local-body school; must qualify the State selection test and meet the minimum marks of the previous class (relaxation for SC/ST)"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Cross-checked on 3 Nov 2026 against official material and news of the same date. A team member must still open the linked official pages, confirm the facts in data/verification-checklist.md and then set the status to verified. Confirm the income limit (₹3.5 lakh) and amount (₹12,000 a year) on the Department's scheme page.",
+    "references": [
+      {
+        "label": "Scheme page (Dept of School Education)",
+        "url": "https://dsel.education.gov.in/scheme/nmmss"
+      },
+      {
+        "label": "Apply on National Scholarship Portal",
+        "url": "https://scholarships.gov.in"
+      }
+    ],
+    "ministry": "Department of School Education and Literacy, Ministry of Education",
+    "launched": "2008",
+    "overview": "NMMSS helps bright students from low-income families stay in school after Class 8. Selected students receive a scholarship every year from Class 9 to Class 12, paid straight to their bank account.\n\nEvery State and Union Territory runs its own selection test at the Class 8 stage. The student must then keep the minimum marks each year to continue receiving the scholarship.",
+    "whoFor": [
+      "Class 8 students who pass the State selection test",
+      "Students in Class 9 to 12 who are renewing their scholarship",
+      "Families with annual income up to ₹3.5 lakh",
+      "Students of government, government-aided or local-body schools"
+    ],
+    "keyPoints": [
+      "Apply on the National Scholarship Portal after your State announces the dates",
+      "Renewal needs minimum marks in the previous class (relaxed for SC/ST)",
+      "Private school students are not covered"
+    ],
+    "helpline": "NSP helpline 0120-6619540 (confirm on the official site)"
+  },
+  {
+    "name": "Prime Minister's Scholarship Scheme (PMSS) for CAPF and Assam Rifles wards",
+    "slug": "prime-minister-s-scholarship-scheme-for-capf-and-assam-rifles-wards",
+    "category": "Education and scholarships",
+    "description": "Ministry of Home Affairs scholarship for wards and widows of CAPF / Assam Rifles personnel (and wards of State Police personnel martyred in terror or Naxal attacks) doing professional degrees.",
+    "amount": "₹30,000/yr (boys), ₹36,000/yr (girls)",
+    "deadline": null,
+    "targetGroups": [
+      "Student"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "₹2,500 per month for boys and ₹3,000 per month for girls, paid annually after selection",
+      "2,000 fresh scholarships each year for CAPF/AR wards, equally for boys and girls",
+      "Extra 500 scholarships for wards of State Police personnel martyred in terror/Naxal attacks"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Certificate/recommendation from the concerned force or State Police",
+      "Class 12 and admission proof",
+      "Bank passbook",
+      "Passport size photo"
+    ],
+    "applicationSteps": [
+      "Register on the National Scholarship Portal (scholarships.gov.in)",
+      "Select the PMSS scheme (MHA) and fill the form",
+      "Upload documents",
+      "Force or State Police verifies the application",
+      "Merit list is made; scholarship is sent by DBT"
+    ],
+    "officialUrl": "https://scholarships.gov.in",
+    "keywords": [
+      "pmss",
+      "pm",
+      "scholarship",
+      "capf",
+      "assam",
+      "rifles",
+      "police",
+      "shaheed",
+      "ward",
+      "widow",
+      "professional",
+      "degree"
+    ],
+    "faq": [
+      {
+        "question": "Who is this for?",
+        "answer": "Dependent wards and widows of eligible CAPF/AR and State Police personnel as per MHA guidelines."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "educationLevel",
+        "operator": "IN",
+        "valueList": [
+          "Undergraduate",
+          "Postgraduate"
+        ],
+        "isMandatory": true,
+        "description": "Pursuing a first professional degree (for example B.E./B.Tech, MBBS, B.Ed, MBA, MCA)"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Ward or widow of deceased/disabled CAPF or Assam Rifles personnel, or of State Police personnel martyred in terror/Naxal attacks"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "references": [
+      {
+        "label": "MHA revised guidelines (PDF)",
+        "url": "https://scholarships.gov.in//public/schemeGuidelines/MoHA-(WARB)-RevisedGuidelines_PMSS(MHA).pdf"
+      }
+    ],
+    "ministry": "Ministry of Home Affairs (Central Armed Police Forces)",
+    "launched": "Revised 2018"
+  },
+  {
+    "name": "Central Sector Scheme of Scholarship for College and University Students",
+    "slug": "central-sector-scheme-of-scholarship-for-college-and-university-students",
+    "category": "Education and scholarships",
+    "description": "Merit scholarship for students from low-income families who scored in the top 20 percent in Class 12.",
+    "amount": "₹12,000 per year (UG), ₹20,000 per year (PG and final years)",
+    "deadline": null,
+    "targetGroups": [
+      "Student"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "₹12,000 per year for the first three years of graduation",
+      "₹20,000 per year for the 4th/5th year of integrated or professional courses and for postgraduate study",
+      "Paid by DBT; renewal each year on passing and attendance"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Class 12 marksheet",
+      "Income certificate (family income up to ₹4.5 lakh a year)",
+      "College bonafide/admission proof",
+      "Bank passbook"
+    ],
+    "applicationSteps": [
+      "Register on the National Scholarship Portal (scholarships.gov.in)",
+      "Select the Central Sector Scholarship scheme",
+      "Fill details and upload documents",
+      "Submit and take a print-out",
+      "Institute and State/UT nodal officers verify"
+    ],
+    "officialUrl": "https://scholarships.gov.in",
+    "keywords": [
+      "central",
+      "sector",
+      "scholarship",
+      "college",
+      "university",
+      "student",
+      "merit",
+      "class",
+      "12",
+      "percentile",
+      "graduation"
+    ],
+    "faq": [
+      {
+        "question": "Is it renewable?",
+        "answer": "Yes, every year, if you pass the exam and meet attendance conditions."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "educationLevel",
+        "operator": "IN",
+        "valueList": [
+          "Undergraduate",
+          "Postgraduate"
+        ],
+        "isMandatory": true,
+        "description": "Pursuing a regular undergraduate or postgraduate course"
+      },
+      {
+        "criterionKey": "annualFamilyIncome",
+        "operator": "LTE",
+        "valueMax": 450000,
+        "isMandatory": true,
+        "description": "Annual family income up to ₹4,50,000"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Scored above the 80th percentile in the Class 12 board exam (stream-wise) and studying in a recognised college/university; not getting another scholarship"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Department of Higher Education, Ministry of Education",
+    "launched": "2008 (revised later)"
+  },
+  {
+    "name": "National Apprenticeship Promotion Scheme (NAPS)",
+    "slug": "national-apprenticeship-promotion-scheme",
+    "category": "Education and scholarships",
+    "description": "Apprenticeship training with a monthly stipend in a company; the Government shares part of the stipend with the employer.",
+    "amount": "Stipend; Govt pays 25% (max ₹1,500/month) to employer",
+    "deadline": null,
+    "targetGroups": [
+      "Student",
+      "Job seeker"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "On-the-job training and a monthly stipend as per the Apprentices Act",
+      "Government reimburses 25% of the stipend (up to ₹1,500 per month) to the employer",
+      "Basic training support (up to ₹7,500) for freshers with no prior training",
+      "Apprenticeship certificate recognised across India"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Educational certificates",
+      "Passport size photo",
+      "Bank account details"
+    ],
+    "applicationSteps": [
+      "Register as a candidate on apprenticeshipindia.gov.in",
+      "Complete your profile and upload documents",
+      "Search and apply to apprenticeship opportunities",
+      "Attend selection with the establishment",
+      "Sign the apprenticeship contract and start training"
+    ],
+    "officialUrl": "https://www.apprenticeshipindia.gov.in",
+    "keywords": [
+      "naps",
+      "apprentice",
+      "apprenticeship",
+      "stipend",
+      "training",
+      "iti",
+      "diploma",
+      "job",
+      "naukri"
+    ],
+    "faq": [
+      {
+        "question": "Do I get a stipend?",
+        "answer": "Yes. The employer pays the stipend; the Government reimburses a share to the employer."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "GTE",
+        "valueMin": 14,
+        "isMandatory": true,
+        "description": "Age 14 years or above"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Meet the education and physical standards of the chosen trade; apprenticeship contract with a registered establishment"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of Skill Development and Entrepreneurship",
+    "launched": "19 August 2016"
+  },
+  {
+    "name": "PM Vidyalaxmi Scheme",
+    "slug": "pm-vidyalaxmi-scheme",
+    "category": "Education and scholarships",
+    "description": "Collateral-free, guarantor-free education loans for students admitted to the top 860 quality higher education institutions.",
+    "amount": "Collateral-free loan; 3% interest subvention up to ₹10 lakh",
+    "deadline": null,
+    "targetGroups": [
+      "Student"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Collateral-free and guarantor-free education loan to cover tuition fees and course costs",
+      "75% credit guarantee on loans up to ₹7.5 lakh",
+      "3% interest subvention on loans up to ₹10 lakh for families earning up to ₹8 lakh (during the moratorium period)",
+      "Single digital application on the PM-Vidyalaxmi portal"
+    ],
+    "documentsRequired": [
+      "Aadhaar and PAN",
+      "Admission letter of the institution",
+      "Fee structure",
+      "Income proof",
+      "Previous marksheets",
+      "Bank statements"
+    ],
+    "applicationSteps": [
+      "Check that your institution is in the list of 860 QHEIs",
+      "Register on pmvidyalaxmi.co.in",
+      "Fill the common education loan application",
+      "Choose banks and submit",
+      "Bank processes the loan; apply for interest subvention if family income is up to ₹8 lakh"
+    ],
+    "officialUrl": "https://pmvidyalaxmi.co.in",
+    "keywords": [
+      "vidyalaxmi",
+      "vidya",
+      "lakshmi",
+      "education",
+      "loan",
+      "student",
+      "collateral",
+      "free",
+      "nirf"
+    ],
+    "faq": [
+      {
+        "question": "Which colleges are covered?",
+        "answer": "Institutions in the notified list of 860 QHEIs, chosen on NIRF ranking."
+      },
+      {
+        "question": "Can I get both a scholarship and the interest subvention?",
+        "answer": "The interest subvention is for students not eligible for other government scholarship or interest subsidy schemes."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "educationLevel",
+        "operator": "IN",
+        "valueList": [
+          "Class 12",
+          "Undergraduate",
+          "Postgraduate"
+        ],
+        "isMandatory": true,
+        "description": "Taking admission to or pursuing a higher-education programme"
+      },
+      {
+        "criterionKey": "annualFamilyIncome",
+        "operator": "LTE",
+        "valueMax": 800000,
+        "isMandatory": false,
+        "description": "For the 3% interest subvention: family income up to ₹8,00,000 (optional)"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Admitted on merit (not management/NRI quota) to one of the 860 notified Quality Higher Education Institutions; Indian national"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "references": [
+      {
+        "label": "PM-Vidyalaxmi portal",
+        "url": "https://pmvidyalaxmi.co.in"
+      },
+      {
+        "label": "Scheme summary (MyScheme)",
+        "url": "https://www.myscheme.gov.in/schemes/pmvs"
+      }
+    ],
+    "ministry": "Department of Higher Education, Ministry of Education",
+    "launched": "Approved November 2024"
+  },
+  {
+    "name": "Pradhan Mantri Kaushal Vikas Yojana (PMKVY)",
+    "slug": "pradhan-mantri-kaushal-vikas-yojana",
+    "category": "Employment and business",
+    "description": "Free short-term skill training with government-recognised certification, run by the Ministry of Skill Development and Entrepreneurship.",
+    "amount": "Free training and certificate",
+    "deadline": null,
+    "targetGroups": [
+      "Student",
+      "Job seeker"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Free short-term training in job roles (including new-age skills such as AI, drones, IoT)",
+      "Assessment and NSQF-aligned certificate",
+      "Recognition of Prior Learning (RPL) for people who already have skills",
+      "On-the-job training in PMKVY 4.0 courses"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Bank account details",
+      "Educational certificate (as per the course)",
+      "Passport size photo"
+    ],
+    "applicationSteps": [
+      "Visit pmkvyofficial.org or the Skill India Digital Hub",
+      "Search a course and a nearby training centre",
+      "Register with Aadhaar and mobile number",
+      "Attend training and the assessment",
+      "Collect your certificate"
+    ],
+    "officialUrl": "https://www.pmkvyofficial.org",
+    "keywords": [
+      "pmkvy",
+      "kaushal",
+      "vikas",
+      "skill",
+      "training",
+      "course",
+      "free",
+      "certificate",
+      "rozgar",
+      "naukri",
+      "nsdc"
+    ],
+    "faq": [
+      {
+        "question": "Is PMKVY 4.0 still open?",
+        "answer": "PMKVY 4.0 was planned for 2022 to 2026 and some sources report an extension. Confirm current enrolment on the official site."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "BETWEEN",
+        "valueMin": 15,
+        "valueMax": 45,
+        "isMandatory": true,
+        "description": "Age 15 to 45 years (short-term training)"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Indian citizen with Aadhaar; education requirement depends on the job role chosen"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of Skill Development and Entrepreneurship",
+    "launched": "2015"
+  },
+  {
+    "name": "Pradhan Mantri Mudra Yojana (PMMY)",
+    "slug": "pradhan-mantri-mudra-yojana",
+    "category": "Employment and business",
+    "description": "Collateral-free loans for small and micro businesses (non-farm), through banks, NBFCs and micro-finance institutions.",
+    "amount": "Loans up to ₹20 lakh without collateral",
+    "deadline": null,
+    "targetGroups": [
+      "Entrepreneur"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Shishu: up to ₹50,000",
+      "Kishor: above ₹50,000 up to ₹5 lakh",
+      "Tarun: above ₹5 lakh up to ₹10 lakh",
+      "Tarun Plus: above ₹10 lakh up to ₹20 lakh (for those who repaid an earlier Tarun loan)",
+      "No collateral for Mudra loans"
+    ],
+    "documentsRequired": [
+      "Identity and address proof",
+      "Business proof or quotation of machinery/stock",
+      "Bank statements",
+      "Passport size photos",
+      "Caste certificate (if applicable)"
+    ],
+    "applicationSteps": [
+      "Prepare a simple business plan and cost estimate",
+      "Visit a bank, NBFC or MFI, or apply on the Udyamimitra portal",
+      "Submit the Mudra loan form with documents",
+      "Bank appraises and sanctions the loan",
+      "Receive the loan and a Mudra card"
+    ],
+    "officialUrl": "https://www.mudra.org.in",
+    "keywords": [
+      "mudra",
+      "pmmy",
+      "loan",
+      "business",
+      "startup",
+      "vyapar",
+      "dukaan",
+      "small",
+      "shishu",
+      "kishor",
+      "tarun"
+    ],
+    "faq": [
+      {
+        "question": "Do I need collateral?",
+        "answer": "No. Mudra loans are collateral-free."
+      },
+      {
+        "question": "Is there a subsidy?",
+        "answer": "Mudra is a loan scheme and does not give a subsidy by itself."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "GTE",
+        "valueMin": 18,
+        "isMandatory": true,
+        "description": "Age 18 years or above"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Non-farm income-generating business (manufacturing, trading or services) needing credit up to ₹20 lakh"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Cross-checked on 3 Nov 2026 against official material and news of the same date. A team member must still open the linked official pages, confirm the facts in data/verification-checklist.md and then set the status to verified. Confirm the four loan bands (Shishu, Kishor, Tarun, Tarun Plus up to ₹20 lakh) on mudra.org.in.",
+    "references": [
+      {
+        "label": "Official Mudra site",
+        "url": "https://www.mudra.org.in"
+      }
+    ],
+    "ministry": "Ministry of Finance (Department of Financial Services)",
+    "launched": "8 April 2015",
+    "overview": "Mudra loans give small and micro businesses easy credit without collateral. You can use them for shops, services, small manufacturing, food business, transport vehicles and other non-farm activities.\n\nLoans come in four stages, Shishu, Kishor, Tarun and Tarun Plus, so a new business can start small and take a larger loan as it grows. You apply at a bank, NBFC or micro-finance institution.",
+    "whoFor": [
+      "Small shopkeepers, traders and service providers",
+      "Small manufacturers and food-processing units",
+      "Self-employed people such as drivers, salon owners and tailors",
+      "New entrepreneurs who have no collateral"
+    ],
+    "keyPoints": [
+      "No collateral is needed for these loans; ask your bank about fees and the current interest rate",
+      "Loan categories: Shishu up to ₹50,000, Kishor up to ₹5 lakh, Tarun up to ₹10 lakh, Tarun Plus up to ₹20 lakh",
+      "Crop farming and large corporate businesses are not covered",
+      "You can also apply online through the Udyami Mitra portal"
+    ]
+  },
+  {
+    "name": "PM SVANidhi Scheme",
+    "slug": "pm-svanidhi-scheme",
+    "category": "Employment and business",
+    "description": "Collateral-free working-capital loans for urban street vendors, in three rising tranches.",
+    "amount": "₹15,000, then ₹25,000, then ₹50,000",
+    "deadline": null,
+    "targetGroups": [
+      "Entrepreneur"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "First loan up to ₹15,000, second up to ₹25,000, third up to ₹50,000",
+      "7% interest subsidy on timely repayment",
+      "Digital-payment cashback (up to ₹1,600 a year)",
+      "UPI-linked RuPay credit card after repaying the second loan",
+      "Lending period extended to 31 March 2030"
+    ],
+    "documentsRequired": [
+      "Certificate of Vending, ID card or Letter of Recommendation (LoR) from the Urban Local Body",
+      "Aadhaar",
+      "Bank account details",
+      "Mobile number linked to Aadhaar"
+    ],
+    "applicationSteps": [
+      "Open pmsvanidhi.mohua.gov.in",
+      "Choose Apply for Loan and select the first tranche",
+      "Fill details and upload vending proof/LoR",
+      "Submit; lender processes the application",
+      "Repay on time to move to the next tranche"
+    ],
+    "officialUrl": "https://pmsvanidhi.mohua.gov.in",
+    "keywords": [
+      "svanidhi",
+      "street",
+      "vendor",
+      "thela",
+      "rehdi",
+      "loan",
+      "hawker",
+      "vyapari",
+      "working",
+      "capital"
+    ],
+    "faq": [
+      {
+        "question": "Can I apply without a vending certificate?",
+        "answer": "You can apply with a Letter of Recommendation from your Urban Local Body."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "occupation",
+        "operator": "IN",
+        "valueList": [
+          "Street vendor"
+        ],
+        "isMandatory": true,
+        "description": "Street vendor working in an urban area"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Hold a Certificate of Vending / ID card, or get a Letter of Recommendation from the Urban Local Body or Town Vending Committee"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "references": [
+      {
+        "label": "Cabinet note on restructuring (PM India)",
+        "url": "https://www.narendramodi.in/cabinet-approves-restructuring-and-extension-of-lending-period-beyond-31-12-2024-of-pm-street-vendors-atma-nirbhar-nidhi-pm-svanidhi-scheme"
+      }
+    ],
+    "ministry": "Ministry of Housing and Urban Affairs",
+    "launched": "1 June 2020"
+  },
+  {
+    "name": "PM Vishwakarma Yojana",
+    "slug": "pm-vishwakarma-yojana",
+    "category": "Employment and business",
+    "description": "Support for traditional artisans and craftspeople in 18 trades: recognition, training, toolkit and low-interest credit.",
+    "amount": "₹15,000 toolkit, ₹500/day training stipend, loans at 5%",
+    "deadline": null,
+    "targetGroups": [
+      "Entrepreneur"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "PM Vishwakarma certificate and ID card",
+      "Skill training with a stipend of ₹500 per day",
+      "₹15,000 toolkit incentive",
+      "Collateral-free loan: ₹1 lakh first, then ₹2 lakh, at 5% concessional interest",
+      "Incentive for digital transactions and marketing support"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Mobile number linked to Aadhaar",
+      "Bank account details",
+      "Proof of trade (self-declaration, verified locally)",
+      "Ration card (if any)"
+    ],
+    "applicationSteps": [
+      "Register on pmvishwakarma.gov.in through a Common Service Centre",
+      "Complete Aadhaar-based biometric verification",
+      "Get verified by the Gram Panchayat/Urban Local Body and District Committee",
+      "Receive certificate and ID card",
+      "Take training, toolkit and credit support"
+    ],
+    "officialUrl": "https://pmvishwakarma.gov.in",
+    "keywords": [
+      "vishwakarma",
+      "artisan",
+      "karigar",
+      "kaarigar",
+      "carpenter",
+      "blacksmith",
+      "potter",
+      "tailor",
+      "barber",
+      "mason",
+      "toolkit",
+      "loan"
+    ],
+    "faq": [
+      {
+        "question": "Which trades are covered?",
+        "answer": "18 traditional trades such as carpenter, blacksmith, potter, tailor, barber and mason. See the full list on the official site."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "GTE",
+        "valueMin": 18,
+        "isMandatory": true,
+        "description": "Age 18 years or above"
+      },
+      {
+        "criterionKey": "occupation",
+        "operator": "IN",
+        "valueList": [
+          "Self-employed"
+        ],
+        "isMandatory": true,
+        "description": "Working with own hands/tools as an artisan or craftsperson"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Work in one of the 18 notified traditional trades; not in government service; one member per family; no similar loan (PMEGP, PM SVANidhi, Mudra) in the last 5 years"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of MSME with Ministry of Skill Development",
+    "launched": "17 September 2023"
+  },
+  {
+    "name": "Stand-Up India Scheme",
+    "slug": "stand-up-india-scheme",
+    "category": "Employment and business",
+    "description": "Loans of ₹10 lakh to ₹1 crore for SC/ST and women entrepreneurs. The original scheme ended March 2025; a revamped scheme was announced in March 2026.",
+    "amount": "Loan ₹10 lakh to ₹1 crore",
+    "deadline": null,
+    "targetGroups": [
+      "Entrepreneur",
+      "Women"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Composite loan (term loan plus working capital) from ₹10 lakh to ₹1 crore",
+      "At least one SC/ST and one woman borrower per bank branch",
+      "Handholding and RuPay card support through the Stand-Up Mitra portal"
+    ],
+    "documentsRequired": [
+      "Identity and address proof",
+      "Caste certificate (SC/ST applicants)",
+      "Project report",
+      "Quotations",
+      "Bank statements"
+    ],
+    "applicationSteps": [
+      "Check current scheme status on the official portal",
+      "Register on standupmitra.in",
+      "Prepare a project report",
+      "Apply to a bank branch or through the portal",
+      "Bank appraises and sanctions"
+    ],
+    "officialUrl": "https://www.standupmitra.in",
+    "keywords": [
+      "stand",
+      "up",
+      "india",
+      "sc",
+      "st",
+      "women",
+      "entrepreneur",
+      "loan",
+      "greenfield",
+      "business"
+    ],
+    "faq": [
+      {
+        "question": "Is the scheme currently open?",
+        "answer": "The original scheme period ended in March 2025. A revamped version was announced on 16 March 2026 and guidelines were awaited at the time of research. Check the official portal before applying."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "GTE",
+        "valueMin": 18,
+        "isMandatory": true,
+        "description": "Age 18 years or above"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "SC/ST and/or woman entrepreneur; first-time (greenfield) enterprise"
+      }
+    ],
+    "rulesComplete": false,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Department of Financial Services, Ministry of Finance",
+    "launched": "5 April 2016"
+  },
+  {
+    "name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    "slug": "pradhan-mantri-jan-dhan-yojana",
+    "category": "Financial inclusion and security",
+    "description": "National mission for financial inclusion: a basic bank account for every household.",
+    "amount": "Zero-balance account, RuPay card, ₹2 lakh accident cover",
+    "deadline": null,
+    "targetGroups": [
+      "Everyone"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Basic savings account with no minimum balance",
+      "RuPay debit card with accident insurance cover (₹2 lakh for accounts opened after 28 Aug 2018)",
+      "Overdraft facility up to ₹10,000 after satisfactory operation of the account",
+      "Direct Benefit Transfer, pension and insurance access"
+    ],
+    "documentsRequired": [
+      "Aadhaar or another officially valid document",
+      "Passport size photo",
+      "If no valid document: small account with self-attested photo and signature at the branch"
+    ],
+    "applicationSteps": [
+      "Visit the nearest bank branch or Bank Mitra",
+      "Fill the account opening form",
+      "Submit KYC documents",
+      "Receive passbook and RuPay card"
+    ],
+    "officialUrl": "https://pmjdy.gov.in",
+    "keywords": [
+      "jan",
+      "dhan",
+      "pmjdy",
+      "bank",
+      "account",
+      "zero",
+      "balance",
+      "rupay",
+      "overdraft",
+      "khata"
+    ],
+    "faq": [
+      {
+        "question": "Is there a minimum balance?",
+        "answer": "No. Jan Dhan accounts are zero-balance accounts."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "GTE",
+        "valueMin": 10,
+        "isMandatory": true,
+        "description": "Age 10 years or above"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Indian resident who does not already have a basic bank account"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Department of Financial Services, Ministry of Finance",
+    "launched": "28 August 2014",
+    "overview": "Jan Dhan Yojana gives every household access to a basic bank account. The account can be opened with zero balance and comes with a RuPay debit card.\n\nOnce you have the account, government payments such as subsidies and pensions can reach you directly, and you can join low-cost insurance and pension schemes through it.",
+    "whoFor": [
+      "Any Indian resident aged 10 or above who has no basic bank account",
+      "Women, farm workers and daily-wage workers who have never used a bank",
+      "Families who want to receive government payments directly"
+    ],
+    "keyPoints": [
+      "Zero minimum balance; the RuPay card carries accident cover",
+      "Overdraft up to ₹10,000 after the account has been run satisfactorily",
+      "If you have no valid ID, a small account can be opened with a self-attested photo",
+      "Opening the account is free"
+    ]
+  },
+  {
+    "name": "Atal Pension Yojana (APY)",
+    "slug": "atal-pension-yojana",
+    "category": "Financial inclusion and security",
+    "description": "Guaranteed monthly pension after age 60 for workers in the unorganised sector.",
+    "amount": "Pension ₹1,000 to ₹5,000 per month from age 60",
+    "deadline": null,
+    "targetGroups": [
+      "Everyone"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Fixed monthly pension of ₹1,000, 2,000, 3,000, 4,000 or 5,000 from age 60",
+      "Same pension to the spouse after the subscriber's death",
+      "Accumulated corpus returned to the nominee after both pass away",
+      "Pension guaranteed by the Government of India"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Savings bank or post office account",
+      "Mobile number",
+      "Nominee details"
+    ],
+    "applicationSteps": [
+      "Visit your bank or post office where you hold a savings account",
+      "Fill the APY form and choose the pension amount",
+      "Give auto-debit consent",
+      "Contribution is debited monthly until age 60"
+    ],
+    "officialUrl": "https://www.jansuraksha.gov.in",
+    "keywords": [
+      "atal",
+      "pension",
+      "apy",
+      "retirement",
+      "unorganised",
+      "worker",
+      "budhapa"
+    ],
+    "faq": [
+      {
+        "question": "How much do I pay?",
+        "answer": "The monthly contribution depends on your joining age and the pension you choose. The bank shows the chart."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "BETWEEN",
+        "valueMin": 18,
+        "valueMax": 40,
+        "isMandatory": true,
+        "description": "Age 18 to 40 years"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Have a savings bank/post office account; not an income-tax payer (income-tax payers are not eligible from 1 October 2022)"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of Finance (administered by PFRDA)",
+    "launched": "9 May 2015",
+    "overview": "Atal Pension Yojana gives workers in the unorganised sector a fixed monthly pension after the age of 60. You choose the pension amount between ₹1,000 and ₹5,000 a month when you join, and a small amount is debited from your account each month.\n\nThe earlier you join, the lower the monthly contribution. After the subscriber, the spouse keeps getting the same pension, and the nominee receives the saved corpus later.",
+    "whoFor": [
+      "Anyone aged 18 to 40 with a savings bank or post office account",
+      "Workers with no employer pension: farm labour, drivers, domestic workers, small traders",
+      "People who do not pay income tax"
+    ],
+    "keyPoints": [
+      "Income-tax payers cannot join (from 1 October 2022)",
+      "Contribution depends on your joining age and the pension you pick",
+      "Late payments attract a small penalty, so keep money in the account on the debit date",
+      "Leaving before 60 is allowed only in special cases such as death or terminal illness"
+    ],
+    "helpline": "Jan Suraksha helpline 1800-180-1111 / 1800-110-001 (confirm on the official site)"
+  },
+  {
+    "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+    "slug": "pradhan-mantri-jeevan-jyoti-bima-yojana",
+    "category": "Financial inclusion and security",
+    "description": "Low-cost life insurance renewed every year.",
+    "amount": "₹2 lakh life cover for about ₹436 a year",
+    "deadline": null,
+    "targetGroups": [
+      "Everyone"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "₹2 lakh payable to the nominee on death from any cause",
+      "Yearly renewable term cover up to age 55",
+      "Premium is auto-debited from your bank account (₹436 per year at last check)"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Bank or post office account",
+      "Nominee details"
+    ],
+    "applicationSteps": [
+      "Visit your bank branch or use net banking",
+      "Fill the enrolment form with nominee details",
+      "Give auto-debit consent",
+      "Enrol before 31 May each year for the June to May cover (late entry with health declaration is possible)"
+    ],
+    "officialUrl": "https://www.jansuraksha.gov.in",
+    "keywords": [
+      "pmjjby",
+      "jeevan",
+      "jyoti",
+      "bima",
+      "life",
+      "insurance",
+      "436",
+      "term",
+      "cover"
+    ],
+    "faq": [
+      {
+        "question": "Until what age is the cover?",
+        "answer": "Up to age 55, subject to yearly renewal."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "BETWEEN",
+        "valueMin": 18,
+        "valueMax": 50,
+        "isMandatory": true,
+        "description": "Age 18 to 50 years"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Hold a savings bank/post office account with auto-debit consent"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Department of Financial Services, Ministry of Finance",
+    "launched": "9 May 2015",
+    "overview": "PMJJBY is a low-cost life insurance. If the insured person dies for any reason during the cover year, ₹2 lakh is paid to the nominee.\n\nThe cover runs from 1 June to 31 May and renews every year. The yearly premium is taken automatically from your bank account.",
+    "whoFor": [
+      "People aged 18 to 50 with a savings bank or post office account",
+      "Families who want a simple, low-cost life cover",
+      "People who give consent for auto-debit"
+    ],
+    "keyPoints": [
+      "Premium was ₹436 a year at last check; confirm the current amount",
+      "Cover continues up to age 55 as long as the premium is paid each year",
+      "Enrol before 31 May for the full year; late entry may need a health declaration",
+      "If the account has no balance on the debit date the cover can lapse"
+    ],
+    "helpline": "Jan Suraksha helpline 1800-180-1111 / 1800-110-001 (confirm on the official site)"
+  },
+  {
+    "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+    "slug": "pradhan-mantri-suraksha-bima-yojana",
+    "category": "Financial inclusion and security",
+    "description": "Low-cost accident insurance renewed every year.",
+    "amount": "₹2 lakh accident cover for about ₹20 a year",
+    "deadline": null,
+    "targetGroups": [
+      "Everyone"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "₹2 lakh on accidental death or total permanent disability",
+      "₹1 lakh on partial permanent disability",
+      "Premium of about ₹20 per year auto-debited from your account"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Bank or post office account",
+      "Nominee details"
+    ],
+    "applicationSteps": [
+      "Visit your bank branch or use net banking",
+      "Fill the PMSBY form",
+      "Give auto-debit consent",
+      "Cover runs June to May and renews each year"
+    ],
+    "officialUrl": "https://www.jansuraksha.gov.in",
+    "keywords": [
+      "pmsby",
+      "suraksha",
+      "bima",
+      "accident",
+      "insurance",
+      "20",
+      "rupees",
+      "durghatna"
+    ],
+    "faq": [
+      {
+        "question": "What does it cover?",
+        "answer": "Accidental death and permanent disability. It does not cover illness."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "BETWEEN",
+        "valueMin": 18,
+        "valueMax": 70,
+        "isMandatory": true,
+        "description": "Age 18 to 70 years"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Hold a savings bank/post office account with auto-debit consent"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Department of Financial Services, Ministry of Finance",
+    "launched": "9 May 2015",
+    "overview": "PMSBY is a very low-cost accident insurance. It pays ₹2 lakh on accidental death or total permanent disability, and ₹1 lakh on partial permanent disability.\n\nThe premium is about ₹20 a year and is taken automatically from your bank account. The cover runs from June to May and renews every year.",
+    "whoFor": [
+      "People aged 18 to 70 with a savings bank or post office account",
+      "Workers who travel or do physical work",
+      "People who give consent for auto-debit"
+    ],
+    "keyPoints": [
+      "Premium was about ₹20 a year; confirm the current amount",
+      "Only accidental death and disability are covered, not death from illness",
+      "One person can be covered under only one bank account",
+      "Keep the account active so the premium is debited every year"
+    ],
+    "helpline": "Jan Suraksha helpline 1800-180-1111 / 1800-110-001 (confirm on the official site)"
+  },
+  {
+    "name": "Sukanya Samriddhi Yojana (SSY)",
+    "slug": "sukanya-samriddhi-yojana",
+    "category": "Financial inclusion and security",
+    "description": "Small-savings account for a girl child with a government-notified interest rate and tax benefits.",
+    "amount": "Deposit ₹250 to ₹1.5 lakh a year",
+    "deadline": null,
+    "targetGroups": [
+      "Women"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Interest rate set by the Government every quarter (check the current rate at the post office)",
+      "Deposits for 15 years; account matures after 21 years",
+      "Part withdrawal for higher education after the girl turns 18",
+      "Tax benefit under Section 80C (old tax regime) and tax-free interest"
+    ],
+    "documentsRequired": [
+      "Birth certificate of the girl child",
+      "Identity and address proof of parent/guardian",
+      "Passport size photos",
+      "Initial deposit of at least ₹250"
+    ],
+    "applicationSteps": [
+      "Visit a post office or authorised bank",
+      "Fill the SSY account opening form",
+      "Submit documents and the first deposit",
+      "Deposit regularly; keep the passbook safe"
+    ],
+    "officialUrl": "https://www.nsiindia.gov.in",
+    "keywords": [
+      "sukanya",
+      "samriddhi",
+      "ssy",
+      "beti",
+      "girl",
+      "child",
+      "savings",
+      "account",
+      "bachat"
+    ],
+    "faq": [
+      {
+        "question": "What is the interest rate?",
+        "answer": "It changes every quarter. Ask at the post office or check the National Savings Institute website."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Account for a girl child below 10 years of age, opened by a parent or legal guardian (generally up to two girls per family)"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of Finance (Department of Economic Affairs)",
+    "launched": "22 January 2015",
+    "overview": "Sukanya Samriddhi Yojana is a small-savings account for the future of a girl child. A parent or guardian opens the account and deposits money regularly, and the account earns interest set by the Government every quarter.\n\nThe account runs for 21 years. Part of the money can be withdrawn for higher education after the girl turns 18, and the balance is paid out at maturity.",
+    "whoFor": [
+      "Parents or legal guardians of a girl child below 10 years",
+      "Families with up to two girl children (an exception exists for twins or triplets)",
+      "Anyone who wants a safe long-term savings option for a daughter"
+    ],
+    "keyPoints": [
+      "Minimum deposit ₹250 and maximum ₹1.5 lakh in a financial year",
+      "Deposits are made for 15 years; the account matures after 21 years",
+      "Interest is tax-free and deposits get Section 80C benefit under the old tax regime",
+      "Open the account at a post office or an authorised bank"
+    ]
+  },
+  {
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "slug": "pradhan-mantri-ujjwala-yojana",
+    "category": "Women and health",
+    "description": "Free LPG connections for women of eligible low-income households. A targeted subsidy of ₹300 per 14.2 kg cylinder is paid on a limited number of refills a year; the limit has been cut over time (12, then 9, and reported at 4 from June 2026), so confirm the current number before relying on it.",
+    "amount": "Free connection; ₹300 per cylinder on subsidised refills (reported 4 a year from June 2026)",
+    "deadline": null,
+    "targetGroups": [
+      "Women"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Financial support of ₹1,600 per connection (cylinder deposit, regulator, hose and consumer card); under Ujjwala 2.0 the first refill and stove are also free",
+      "Targeted subsidy of ₹300 per 14.2 kg cylinder, pro-rated for 5 kg cylinders, credited by DBT",
+      "Subsidised refills per year: 12 until Aug 2025, 9 in 2025-26, and reported cut to 4 in June 2026 (about ₹1,200 a year). Confirm the current limit on pmuy.gov.in",
+      "Migrant families can get a connection on self-declaration instead of address proof or a ration card (Ujjwala 2.0)"
+    ],
+    "documentsRequired": [
+      "Aadhaar of the adult woman applicant",
+      "Ration card or other proof of the eligible category (SC/ST, PMAY-G, AAY, SECC and so on)",
+      "Bank account details",
+      "Passport size photo",
+      "Self-declaration (for migrants)"
+    ],
+    "applicationSteps": [
+      "Check that your household has no LPG connection and belongs to an eligible category",
+      "Apply on pmuy.gov.in or at the nearest LPG distributor and fill the KYC form",
+      "Submit documents with the woman applicant's details",
+      "The distributor delivers the connection after verification",
+      "Keep your bank account linked to Aadhaar so the subsidy reaches you"
+    ],
+    "officialUrl": "https://www.pmuy.gov.in",
+    "keywords": [
+      "ujjwala",
+      "lpg",
+      "gas",
+      "cylinder",
+      "connection",
+      "mahila",
+      "free"
+    ],
+    "faq": [
+      {
+        "question": "How many refills get the ₹300 subsidy?",
+        "answer": "The Cabinet approved 9 refills for 2025-26. A June 2026 news report (PTI) says the Centre cut this to 4 a year. Please confirm the current number with your distributor or pmuy.gov.in."
+      },
+      {
+        "question": "Who can apply?",
+        "answer": "An adult woman (18+) from a household without an LPG connection, in categories such as SC/ST, PMAY-G, Antyodaya (AAY), most backward classes, tea garden tribes, forest dwellers, island residents or SECC-listed households."
+      },
+      {
+        "question": "Do I pay for the connection?",
+        "answer": "The Government and oil marketing companies bear the cost of the connection, and under Ujjwala 2.0 the first refill and stove."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "gender",
+        "operator": "IN",
+        "isMandatory": true,
+        "description": "Applicant must be an adult woman",
+        "valueList": [
+          "Female"
+        ]
+      },
+      {
+        "criterionKey": "age",
+        "operator": "GTE",
+        "isMandatory": true,
+        "description": "Age 18 years or above",
+        "valueMin": 18
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Household without an LPG connection and in an eligible category (SC/ST, PMAY-G, AAY, most backward classes, tea garden tribes, forest dwellers, island residents, SECC-listed)"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Cross-checked on 3 Nov 2026 against official material and news of the same date. A team member must still open the linked official pages, confirm the facts in data/verification-checklist.md and then set the status to verified. IMPORTANT: the subsidised-refill limit changed in June 2026 (9 to 4, per Business Standard/PTI). Confirm it on the Ministry of Petroleum site or with a distributor before showing it as verified.",
+    "helpline": "1800-266-6696 (confirm on the official site)",
+    "references": [
+      {
+        "label": "Cabinet note on the ₹300 subsidy (PM India)",
+        "url": "https://www.pmindia.gov.in/?p=16658356"
+      },
+      {
+        "label": "News: subsidised refills cut to 4 a year (Business Standard, 8 Jun 2026)",
+        "url": "https://www.business-standard.com/economy/news/govt-reduces-annual-ujjwala-lpg-subsidy-quota-to-4-cylinders-a-year-126060801218_1.html"
+      }
+    ],
+    "ministry": "Ministry of Petroleum and Natural Gas",
+    "launched": "1 May 2016",
+    "overview": "Ujjwala Yojana gives a free LPG connection to women from low-income households so that families can cook on clean fuel instead of wood or coal. The connection is issued in the name of an adult woman of the household.\n\nSome households also receive a targeted subsidy on refills. The number of subsidised refills has changed over time, so check the current rule with your LPG distributor.",
+    "whoFor": [
+      "Adult women from poor households who do not have an LPG connection",
+      "Households such as SC/ST, PMAY beneficiaries, tea and ex-tea garden workers, forest dwellers and the poorest of the poor",
+      "Only one connection per household"
+    ],
+    "keyPoints": [
+      "A ₹300 subsidy per 14.2 kg cylinder is paid on a limited number of refills a year",
+      "The number of subsidised refills has been reduced; confirm the latest figure",
+      "The household must not already have an LPG connection",
+      "KYC and a bank account are needed for the subsidy"
+    ]
+  },
+  {
+    "name": "Ayushman Bharat – PM Jan Arogya Yojana (PM-JAY)",
+    "slug": "ayushman-bharat-pm-jan-arogya-yojana",
+    "category": "Women and health",
+    "description": "Cashless hospital treatment of up to ₹5 lakh per family per year (secondary and tertiary care) at empanelled public and private hospitals, for families identified through SECC 2011 data. Since 29 October 2024 every citizen aged 70 or above can also get cover through the Ayushman Vay Vandana card, whatever the income. Launched 23 September 2018.",
+    "amount": "Cover up to ₹5 lakh per family per year",
+    "deadline": null,
+    "targetGroups": [
+      "Everyone"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Cashless, paperless treatment up to ₹5 lakh per family per year at empanelled hospitals",
+      "No limit on family size or age of members; one cover shared by the family",
+      "All citizens aged 70+ are eligible through the Ayushman Vay Vandana card, irrespective of income",
+      "Seniors aged 70+ in a family already covered by PM-JAY get an additional top-up of ₹5 lakh a year for themselves",
+      "Card works at empanelled hospitals across India"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Ration card or other proof used to find your name in the beneficiary list",
+      "Mobile number for OTP",
+      "For seniors 70+: Aadhaar showing age"
+    ],
+    "applicationSteps": [
+      "Check whether your family is listed: beneficiary.nha.gov.in or mera.pmjay.gov.in, or call 14555",
+      "Complete e-KYC and get your Ayushman card through the Ayushman App, a Common Service Centre, or the Ayushman Mitra at an empanelled hospital",
+      "Seniors aged 70+: apply for the Ayushman Vay Vandana card on the Ayushman App or beneficiary.nha.gov.in (enrolment is application-based); you can also give a missed call to 1800-110-770",
+      "Show the card at the hospital's PM-JAY help desk for cashless treatment"
+    ],
+    "officialUrl": "https://pmjay.gov.in",
+    "keywords": [
+      "ayushman",
+      "bharat",
+      "pmjay",
+      "health",
+      "insurance",
+      "hospital",
+      "ilaj",
+      "5",
+      "lakh",
+      "card",
+      "vay",
+      "vandana",
+      "senior"
+    ],
+    "faq": [
+      {
+        "question": "Is the ₹5 lakh per person or per family?",
+        "answer": "Per family per year. All members of an eligible family share it. The Vay Vandana top-up for a senior is separate."
+      },
+      {
+        "question": "Do I need to be in the SECC 2011 list?",
+        "answer": "For the main scheme, yes. If you are 70 or above you qualify for the Vay Vandana card whatever your income."
+      },
+      {
+        "question": "Do I pay anything for the card or treatment?",
+        "answer": "No. The card is free and treatment at an empanelled hospital is cashless. Never pay an agent."
+      },
+      {
+        "question": "Where can I complain?",
+        "answer": "Call 14555 or use the grievance portal listed on this page."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "GTE",
+        "isMandatory": false,
+        "description": "Age 70 or above qualifies for the Ayushman Vay Vandana card regardless of income",
+        "valueMin": 70
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Family listed in the SECC 2011 based beneficiary data (or state-notified categories), or a citizen aged 70 or above"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Cross-checked on 3 Nov 2026 against official material and news of the same date. A team member must still open the linked official pages, confirm the facts in data/verification-checklist.md and then set the status to verified. Sources: Rajya Sabha reply of 11 Feb 2025 (official); National Health Authority helplines as reported by several guides.",
+    "helpline": "14555 (24x7) · 1800-111-565 · Vay Vandana: 1800-110-770",
+    "references": [
+      {
+        "label": "Check your name in the beneficiary list",
+        "url": "https://beneficiary.nha.gov.in"
+      },
+      {
+        "label": "Official PM-JAY portal",
+        "url": "https://pmjay.gov.in"
+      },
+      {
+        "label": "Rajya Sabha reply on Vay Vandana (PDF)",
+        "url": "https://rsdebate.nic.in/bitstream/123456789/758871/1/PQ_267_11022025_U903_p367_p370.pdf"
+      }
+    ],
+    "ministry": "National Health Authority, Ministry of Health and Family Welfare",
+    "launched": "23 September 2018",
+    "overview": "Ayushman Bharat PM-JAY is the world's largest government-funded health insurance scheme. It gives cashless treatment of up to ₹5 lakh per family per year for serious illnesses and surgeries that need hospital stay.\n\nTreatment is available at empanelled government and private hospitals. Since 29 October 2024 every citizen aged 70 or above can also get cover through the Vay Vandana card, whatever the income.",
+    "whoFor": [
+      "Families identified in the SECC 2011 database",
+      "Citizens aged 70 and above (Ayushman Vay Vandana card)",
+      "Poor and vulnerable families without any other health cover"
+    ],
+    "keyPoints": [
+      "Cashless and paperless at empanelled hospitals; show your Ayushman card",
+      "No limit on family size or age for covered families",
+      "Pre-existing conditions are covered from day one",
+      "Never pay an agent: the card is free to make"
+    ]
+  },
+  {
+    "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "slug": "pradhan-mantri-matru-vandana-yojana",
+    "category": "Women and health",
+    "description": "Cash support for pregnant and breastfeeding women for nutrition and rest around childbirth.",
+    "amount": "₹5,000 (first child), ₹6,000 (second child if girl)",
+    "deadline": null,
+    "targetGroups": [
+      "Women"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "₹5,000 in instalments for the first living child",
+      "₹6,000 for the second child if it is a girl",
+      "Paid to your bank/post office account by DBT",
+      "Janani Suraksha Yojana benefit is additional for institutional delivery"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "MCP card",
+      "Bank/post office account",
+      "Identity proof of the husband (as required)"
+    ],
+    "applicationSteps": [
+      "Register at your Anganwadi centre or health facility",
+      "Fill the application form and claim forms for each instalment",
+      "Complete antenatal check-up and birth registration",
+      "Money is credited to your account"
+    ],
+    "officialUrl": "https://pmmvy.wcd.gov.in",
+    "keywords": [
+      "matru",
+      "vandana",
+      "pmmvy",
+      "pregnant",
+      "garbhvati",
+      "mahila",
+      "maternity",
+      "cash"
+    ],
+    "faq": [
+      {
+        "question": "Is it for every child?",
+        "answer": "No. It is for the first living child, and for the second child only if it is a girl."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "gender",
+        "operator": "IN",
+        "valueList": [
+          "Female"
+        ],
+        "isMandatory": true,
+        "description": "Applicant must be a woman"
+      },
+      {
+        "criterionKey": "age",
+        "operator": "GTE",
+        "valueMin": 19,
+        "isMandatory": true,
+        "description": "Age 19 years or above"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Pregnant or breastfeeding, for the first living child (second child only if a girl); not a regular government/PSU employee receiving paid maternity leave"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of Women and Child Development",
+    "launched": "2017",
+    "overview": "PMMVY gives cash support to pregnant and breastfeeding women so that they can rest and eat well around childbirth. The money is paid in instalments directly into the bank or post office account.\n\nThe benefit is for the first living child, and for the second child if it is a girl. It is paid in addition to any Janani Suraksha Yojana cash for delivery in a facility.",
+    "whoFor": [
+      "Pregnant and breastfeeding women aged 19 or above",
+      "First living child, and second child only if a girl",
+      "Women who are not regular government or PSU employees on paid maternity leave"
+    ],
+    "keyPoints": [
+      "₹5,000 for the first child; ₹6,000 for a second girl child",
+      "Register at your Anganwadi centre or health facility",
+      "Complete antenatal check-ups and birth registration to claim each instalment"
+    ]
+  },
+  {
+    "name": "Beti Bachao Beti Padhao (BBBP)",
+    "slug": "beti-bachao-beti-padhao",
+    "category": "Women and health",
+    "description": "National campaign to improve the child sex ratio and promote girls' education. It has no direct cash benefit.",
+    "amount": "Awareness and support campaign",
+    "deadline": null,
+    "targetGroups": [
+      "Women"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Awareness drives on girls' survival, protection and education",
+      "Coordination between the Women and Child Development, Health and Education departments",
+      "Encourages savings for the girl child through Sukanya Samriddhi Yojana"
+    ],
+    "documentsRequired": [
+      "No application or documents are needed for the campaign"
+    ],
+    "applicationSteps": [
+      "Contact your District Administration, Anganwadi or school for local BBBP activities",
+      "Open a Sukanya Samriddhi account for your daughter (see SSY)"
+    ],
+    "officialUrl": "https://wcd.gov.in",
+    "keywords": [
+      "beti",
+      "bachao",
+      "padhao",
+      "bbbp",
+      "girl",
+      "child",
+      "campaign",
+      "ladki"
+    ],
+    "faq": [
+      {
+        "question": "Is there money under BBBP?",
+        "answer": "No. It is a campaign scheme. For savings, see Sukanya Samriddhi Yojana."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Campaign for all; there is no individual application or eligibility test"
+      }
+    ],
+    "rulesComplete": false,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of Women and Child Development",
+    "launched": "22 January 2015"
+  },
+  {
+    "name": "Janani Suraksha Yojana (JSY)",
+    "slug": "janani-suraksha-yojana",
+    "category": "Women and health",
+    "description": "Cash assistance to promote delivery in government or accredited health facilities.",
+    "amount": "Cash up to ₹1,400 (varies by state and area)",
+    "deadline": null,
+    "targetGroups": [
+      "Women"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Cash support to the mother for institutional delivery",
+      "Low Performing States: ₹1,400 (rural) and ₹1,000 (urban)",
+      "High Performing States: ₹700 (rural) and ₹600 (urban)",
+      "Under the National Health Mission"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "JSY card or MCP card",
+      "Bank account details",
+      "BPL/caste certificate where required"
+    ],
+    "applicationSteps": [
+      "Register the pregnancy with the ASHA worker or health centre",
+      "Get antenatal check-ups",
+      "Deliver at a government or accredited private facility",
+      "Payment is made to your bank account"
+    ],
+    "officialUrl": "https://nhm.gov.in",
+    "keywords": [
+      "janani",
+      "suraksha",
+      "jsy",
+      "delivery",
+      "pregnant",
+      "ashaa",
+      "hospital",
+      "prasav"
+    ],
+    "faq": [
+      {
+        "question": "Do amounts differ by state?",
+        "answer": "Yes. They depend on whether the state is Low or High Performing and on rural or urban area."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "gender",
+        "operator": "IN",
+        "valueList": [
+          "Female"
+        ],
+        "isMandatory": true,
+        "description": "Applicant must be a woman"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Pregnant woman delivering in a government or accredited facility; BPL/SC/ST criteria apply in Low Performing States, all women in High Performing States"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of Health and Family Welfare (National Health Mission)",
+    "launched": "12 April 2005"
+  },
+  {
+    "name": "PM Kisan Samman Nidhi (PM-KISAN)",
+    "slug": "pm-kisan-samman-nidhi",
+    "category": "Agriculture and housing",
+    "description": "Income support to landholding farmer families: ₹6,000 a year, paid in three equal instalments of ₹2,000 every four months straight into the bank account. Operational since 1 December 2018 and fully funded by the Central Government.",
+    "amount": "₹6,000 per year (3 instalments of ₹2,000)",
+    "deadline": null,
+    "targetGroups": [
+      "Farmer"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "₹2,000 every four months, ₹6,000 a year, by Direct Benefit Transfer",
+      "A farmer family means husband, wife and minor children; one benefit per family",
+      "Fully funded by the Central Government",
+      "e-KYC is mandatory to keep receiving instalments",
+      "You can check payments and e-KYC status online with Know Your Status"
+    ],
+    "documentsRequired": [
+      "Aadhaar number",
+      "Land ownership records (cultivable land in the family's name)",
+      "Bank account linked with Aadhaar (NPCI-seeded) for DBT",
+      "Mobile number linked with Aadhaar for OTP"
+    ],
+    "applicationSteps": [
+      "Open pmkisan.gov.in, go to Farmers Corner and choose New Farmer Registration (or approach your local agriculture/revenue officer, State nodal officer or a Common Service Centre)",
+      "Fill Aadhaar, bank and land details",
+      "Your State officials verify the land records",
+      "Complete e-KYC: Aadhaar OTP on the portal, biometric at a CSC, or face authentication in the PM-KISAN app",
+      "Use Know Your Status to see instalments and any pending correction"
+    ],
+    "officialUrl": "https://pmkisan.gov.in",
+    "keywords": [
+      "pm",
+      "kisan",
+      "samman",
+      "nidhi",
+      "farmer",
+      "6000",
+      "income",
+      "support",
+      "kheti"
+    ],
+    "faq": [
+      {
+        "question": "Who counts as a farmer family?",
+        "answer": "A family of husband, wife and minor children whose name is in the land records. One family receives one benefit."
+      },
+      {
+        "question": "Who is not eligible?",
+        "answer": "Institutional landholders; families with current or former holders of constitutional posts, Ministers, MPs, MLAs, MLCs or Mayors; serving or retired government officers (except multi-tasking/Group D staff); pensioners with ₹10,000 or more a month; income-tax payers; and practising registered professionals such as doctors, engineers, lawyers, chartered accountants and architects."
+      },
+      {
+        "question": "Is e-KYC compulsory?",
+        "answer": "Yes. Without e-KYC, instalments can be held. NPCI Aadhaar seeding of the bank account is separate and also needed."
+      },
+      {
+        "question": "Why can an instalment be stopped?",
+        "answer": "Common reasons are incomplete e-KYC, Aadhaar mismatch, wrong bank details or land records that are not valid. Correct them on the portal or at a CSC."
+      },
+      {
+        "question": "Where can I get help?",
+        "answer": "Call the helpline listed on this page or contact your State PM-KISAN nodal officer."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "occupation",
+        "operator": "IN",
+        "isMandatory": true,
+        "description": "Farmer cultivating own land",
+        "valueList": [
+          "Farmer"
+        ]
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Landholding farmer family with cultivable land in its name, Aadhaar-seeded bank account, and none of the exclusion categories (institutional landholders, constitutional post holders, serving or retired officers, pensioners of ₹10,000 or more a month, income-tax payers, registered professionals)"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Cross-checked on 3 Nov 2026 against official material and news of the same date. A team member must still open the linked official pages, confirm the facts in data/verification-checklist.md and then set the status to verified. Sources: PM-KISAN operational guidelines and PIB FAQ (official); Business Today report of 29 Oct 2026 on the 24th instalment.",
+    "helpline": "155261 / 011-24300606 (confirm on the official site)",
+    "references": [
+      {
+        "label": "Operational guidelines (PDF)",
+        "url": "https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf"
+      },
+      {
+        "label": "e-KYC modes and process (PDF)",
+        "url": "https://pmkisan.gov.in/Documents/Note-on-Modes-and-processes-of-ekyc-13th-Nov-English.pdf"
+      },
+      {
+        "label": "Know your registration number",
+        "url": "https://www.pmkisan.gov.in/KnowYour_Registration.aspx"
+      },
+      {
+        "label": "Official FAQ (PIB, PDF)",
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/nov/doc2021112361.pdf"
+      }
+    ],
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "launched": "24 February 2019 (paid from 1 December 2018)",
+    "overview": "PM-KISAN gives income support to landholding farmer families. Every eligible family receives ₹6,000 a year in three equal instalments of ₹2,000, one every four months, directly into the bank account.\n\nThe scheme is fully funded by the Central Government. To receive instalments the farmer must complete e-KYC and have the bank account linked to Aadhaar.",
+    "whoFor": [
+      "Farmer families who own cultivable land",
+      "Families whose land details are recorded in the State land records",
+      "Farmers who have completed e-KYC and Aadhaar-bank linking"
+    ],
+    "keyPoints": [
+      "Complete e-KYC on the PM-KISAN portal or at a Common Service Centre",
+      "Institutional landholders, income-tax payers and higher-income professionals are excluded",
+      "Check your beneficiary status with your mobile or Aadhaar number on the portal",
+      "Wrong bank or land details can stop the instalment"
+    ]
+  },
+  {
+    "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "slug": "pradhan-mantri-fasal-bima-yojana",
+    "category": "Agriculture and housing",
+    "description": "Crop insurance against losses from natural calamities, pests and diseases.",
+    "amount": "Farmer premium: 2% (kharif), 1.5% (rabi), 5% (cash crops)",
+    "deadline": null,
+    "targetGroups": [
+      "Farmer"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Insurance cover for notified crops against yield loss",
+      "Farmer pays only 2% for kharif, 1.5% for rabi and 5% for commercial/horticultural crops",
+      "Government pays the rest of the premium",
+      "Report crop loss within 72 hours on helpline 14447"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Land records or tenancy/sharecropping proof",
+      "Bank account details",
+      "Sowing certificate"
+    ],
+    "applicationSteps": [
+      "Apply through your bank, Common Service Centre or the pmfby.gov.in portal",
+      "Give land and crop details",
+      "Pay the farmer share of premium before the season cut-off date",
+      "Report any loss within 72 hours"
+    ],
+    "officialUrl": "https://pmfby.gov.in",
+    "keywords": [
+      "fasal",
+      "bima",
+      "crop",
+      "insurance",
+      "farmer",
+      "kisan",
+      "kharif",
+      "rabi",
+      "nuksan"
+    ],
+    "faq": [
+      {
+        "question": "When is the last date?",
+        "answer": "Cut-off dates differ by crop and season. Check with your bank or the portal."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "occupation",
+        "operator": "IN",
+        "valueList": [
+          "Farmer"
+        ],
+        "isMandatory": true,
+        "description": "Farmer growing a notified crop"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Owner or tenant/sharecropper farming notified crops in notified areas; enrol before the season cut-off date"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare",
+    "launched": "2016",
+    "overview": "PMFBY protects farmers against crop loss from drought, flood, hailstorm, pests and diseases. If a notified crop is damaged, the insurance company pays compensation.\n\nFarmers pay only a small premium share, 2% for kharif, 1.5% for rabi and 5% for commercial and horticultural crops, and the Government pays the rest.",
+    "whoFor": [
+      "Farmers who own or cultivate land, including tenant and sharecropper farmers",
+      "Farmers growing notified crops in notified areas",
+      "Farmers who enrol before the season cut-off date"
+    ],
+    "keyPoints": [
+      "Report crop loss within 72 hours on helpline 14447 or through your bank",
+      "Enrol before the cut-off date of each season",
+      "Loanee farmers can be enrolled through the bank; others apply at a CSC or the portal"
+    ],
+    "helpline": "14447 (crop loss report)"
+  },
+  {
+    "name": "Kisan Credit Card (KCC) Scheme",
+    "slug": "kisan-credit-card-scheme",
+    "category": "Agriculture and housing",
+    "description": "Easy short-term credit for farmers, fishers and animal-husbandry farmers at concessional interest.",
+    "amount": "Credit at about 4% effective interest (limit ₹3 to 5 lakh)",
+    "deadline": null,
+    "targetGroups": [
+      "Farmer"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Short-term loans for crops, farm needs and allied activities",
+      "Interest subvention of 2% plus 3% prompt-repayment incentive on loans up to ₹3 lakh (about 4% effective)",
+      "The limit was announced to be raised to ₹5 lakh from 2025-26; confirm with your bank",
+      "Accident insurance cover and flexible withdrawal"
+    ],
+    "documentsRequired": [
+      "Aadhaar and PAN",
+      "Land records or tenancy proof",
+      "Passport size photos",
+      "Bank forms"
+    ],
+    "applicationSteps": [
+      "Visit your bank branch or apply through the PM-KISAN KCC campaign",
+      "Fill the KCC application",
+      "Submit land and ID documents",
+      "Bank sanctions the limit and issues the card"
+    ],
+    "officialUrl": "https://pmkisan.gov.in",
+    "keywords": [
+      "kisan",
+      "credit",
+      "card",
+      "kcc",
+      "farmer",
+      "loan",
+      "kheti",
+      "karz"
+    ],
+    "faq": [
+      {
+        "question": "Is collateral needed?",
+        "answer": "Up to the collateral-free limit set by RBI, usually not. Confirm with your bank."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "age",
+        "operator": "BETWEEN",
+        "valueMin": 18,
+        "valueMax": 75,
+        "isMandatory": true,
+        "description": "Age 18 to 75 years (a co-borrower is needed above 60)"
+      },
+      {
+        "criterionKey": "occupation",
+        "operator": "IN",
+        "valueList": [
+          "Farmer"
+        ],
+        "isMandatory": true,
+        "description": "Farmer, tenant farmer or allied-sector farmer"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Owner, tenant or sharecropper farmer; also fishers and animal-husbandry farmers"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of Agriculture and Farmers Welfare with NABARD and banks",
+    "launched": "1998",
+    "overview": "Kisan Credit Card gives farmers easy, low-interest short-term credit for seeds, fertiliser and other farm needs. It also covers fishers and farmers in animal husbandry.\n\nWith the interest subvention and prompt-repayment incentive on loans up to ₹3 lakh, the effective interest comes to about 4% a year. The card also carries accident insurance.",
+    "whoFor": [
+      "Owner farmers, tenant farmers and sharecroppers",
+      "Fishers and animal-husbandry farmers",
+      "Applicants aged 18 to 75 (a co-borrower is needed above 60)"
+    ],
+    "keyPoints": [
+      "Repay on time to get the extra 3% prompt-repayment incentive",
+      "Credit limit depends on land, crops and the bank's assessment",
+      "Apply at any bank branch, cooperative bank or Regional Rural Bank"
+    ]
+  },
+  {
+    "name": "Pradhan Mantri Awas Yojana (PMAY)",
+    "slug": "pradhan-mantri-awas-yojana",
+    "category": "Agriculture and housing",
+    "description": "Support to build or buy a pucca house, in urban (PMAY-U 2.0) and rural (PMAY-G) areas.",
+    "amount": "Up to ₹2.5 lakh (urban); ₹1.2 lakh (rural)",
+    "deadline": null,
+    "targetGroups": [
+      "Everyone"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "PMAY-U 2.0: central assistance up to ₹2.5 lakh per house and interest subsidy on home loans for eligible urban families",
+      "PMAY-G: ₹1.2 lakh for plain areas and ₹1.3 lakh for hilly/difficult areas, with wages for construction work",
+      "Priority for women ownership"
+    ],
+    "documentsRequired": [
+      "Aadhaar",
+      "Income proof/self-declaration",
+      "Bank account",
+      "Land or property papers (as per component)",
+      "Job card for PMAY-G"
+    ],
+    "applicationSteps": [
+      "Check eligibility on pmaymis.gov.in (urban) or the PMAY-G portal (rural)",
+      "Apply through the ULB, bank or Gram Panchayat",
+      "Get verified and approved",
+      "Receive assistance in instalments as construction proceeds"
+    ],
+    "officialUrl": "https://pmaymis.gov.in",
+    "keywords": [
+      "awas",
+      "yojana",
+      "pmay",
+      "housing",
+      "ghar",
+      "house",
+      "home",
+      "loan",
+      "makaan",
+      "pucca"
+    ],
+    "faq": [
+      {
+        "question": "Is there one scheme for city and village?",
+        "answer": "No. PMAY-U (urban) and PMAY-G (rural) have separate rules and portals."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "annualFamilyIncome",
+        "operator": "LTE",
+        "valueMax": 900000,
+        "isMandatory": false,
+        "description": "Urban component: household income up to ₹9,00,000 (EWS up to ₹3 lakh, LIG ₹3 to 6 lakh, MIG ₹6 to 9 lakh)"
+      },
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Family does not own a pucca house anywhere in India; rural applicants are selected through the PMAY-G list"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of Housing and Urban Affairs; Ministry of Rural Development",
+    "launched": "25 June 2015",
+    "overview": "PMAY helps families who do not have a pucca house to build or buy one. It has an urban part (PMAY-U 2.0) and a rural part (PMAY-G).\n\nUrban families can get central assistance and interest subsidy on a home loan. Rural families selected from the PMAY-G list receive money in instalments as the house is built, plus wages for construction work.",
+    "whoFor": [
+      "Urban families without a pucca house, within the income limits for EWS, LIG and MIG",
+      "Rural families selected through the PMAY-G list",
+      "Priority is given to house ownership in the name of a woman"
+    ],
+    "keyPoints": [
+      "The family must not own a pucca house anywhere in India",
+      "Urban: apply through the Urban Local Body or a bank; rural: through the Gram Panchayat",
+      "Payments come in instalments linked to construction progress"
+    ]
+  },
+  {
+    "name": "PM Surya Ghar Muft Bijli Yojana",
+    "slug": "pm-surya-ghar-muft-bijli-yojana",
+    "category": "Agriculture and housing",
+    "description": "Subsidy for rooftop solar panels on homes, to cut or remove electricity bills.",
+    "amount": "Subsidy up to ₹78,000; up to 300 units free a month",
+    "deadline": null,
+    "targetGroups": [
+      "Everyone"
+    ],
+    "availableIn": "All India",
+    "benefits": [
+      "Subsidy of ₹30,000 per kW for the first 2 kW and ₹18,000 for the 3rd kW (maximum ₹78,000)",
+      "Up to 300 units of free electricity a month depending on system size",
+      "Low-interest bank loans for the rest of the cost",
+      "Extra income by selling surplus power to the grid"
+    ],
+    "documentsRequired": [
+      "Latest electricity bill",
+      "Aadhaar",
+      "Bank account details",
+      "Proof of house ownership and roof"
+    ],
+    "applicationSteps": [
+      "Register on pmsuryaghar.gov.in with your state and electricity distributor",
+      "Apply for rooftop solar and get approval",
+      "Install through a registered vendor",
+      "Net meter installation and inspection",
+      "Subsidy is credited to your bank account"
+    ],
+    "officialUrl": "https://pmsuryaghar.gov.in",
+    "keywords": [
+      "surya",
+      "ghar",
+      "solar",
+      "rooftop",
+      "bijli",
+      "muft",
+      "electricity",
+      "subsidy",
+      "panel"
+    ],
+    "faq": [
+      {
+        "question": "Can tenants apply?",
+        "answer": "The applicant should own the house and roof. Check the rules for your state."
+      }
+    ],
+    "eligibilityRules": [
+      {
+        "criterionKey": "note",
+        "operator": "NOTE",
+        "isMandatory": true,
+        "description": "Own a house with a suitable roof and a valid electricity connection; no rooftop solar subsidy taken earlier"
+      }
+    ],
+    "rulesComplete": true,
+    "verificationStatus": "under_review",
+    "lastVerifiedDate": null,
+    "reviewIntervalDays": 180,
+    "isPublished": true,
+    "notes": "Compiled Oct 2026 from official/ministry sources and scheme guidelines. Not yet line-by-line verified by the team.",
+    "ministry": "Ministry of New and Renewable Energy",
+    "launched": "13 February 2024",
+    "overview": "PM Surya Ghar helps households install solar panels on their rooftop. The Government pays a subsidy directly to your bank account after the installation is inspected.\n\nA home solar system can cut the electricity bill and give up to 300 units of free power a month, depending on the system size. Extra power can be sold back to the grid.",
+    "whoFor": [
+      "Households that own a house with a suitable roof",
+      "Households with a valid electricity connection",
+      "Families who have not taken a rooftop-solar subsidy before"
+    ],
+    "keyPoints": [
+      "Subsidy is ₹30,000 per kW for the first 2 kW and ₹18,000 for the third kW, up to ₹78,000",
+      "Install only through a registered vendor on the official portal",
+      "Low-interest bank loans are available for the remaining cost"
+    ],
+    "helpline": "1800-180-3333 (confirm on the official site)"
+  }
+]
