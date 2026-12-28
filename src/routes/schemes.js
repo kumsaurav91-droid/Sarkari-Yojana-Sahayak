@@ -1,19 +1,23 @@
 // schemes.js: everything about discovering schemes. Page bootstrap, scheme list/detail, eligibility check, recommendations and history.
 // The server owns every decision; the browser only displays the result.
 const router = require('express').Router();
-const { Scheme, EligibilityCheck, RecommendationHistory } = require('../models');
-const { v, HttpError, asyncHandler, schemeDTO, userDTO, profileForEngine, iso, parseProfile, compact } = require('../utils');
+const { Scheme, EligibilityCheck, RecommendationHistory, SiteSettings } = require('../models');
+const { v, HttpError, asyncHandler, schemeDTO, userDTO, profileForEngine, siteImagesDTO, iso, parseProfile, compact } = require('../utils');
 const { ensureCsrf, requireLogin } = require('../middleware');
 const { evaluateScheme, checkScheme, recommend } = require('../services/eligibility');
+const { publicFirebaseConfig } = require('../services/firebase');
 const L = require('../lists');
 
 // ---- bootstrap: CSRF token, current user and published schemes for the page
 router.get('/bootstrap', asyncHandler(async (req, res) => {
   const csrf = ensureCsrf(req);
-  const schemes = await Scheme.find({ isPublished: true }).sort({ name: 1 }).lean();
+  const [schemes, settings] = await Promise.all([
+    Scheme.find({ isPublished: true }).sort({ name: 1 }).lean(),
+    SiteSettings.findOne({ key: 'default' }).lean()
+  ]);
   const elig = {};
   if (req.user) { const p = profileForEngine(req.user.profile); schemes.forEach(s => { elig[String(s._id)] = evaluateScheme(s, p).overall; }); }
-  res.json({ csrf, user: req.user ? userDTO(req.user) : null, schemes: schemes.map(schemeDTO), elig });
+  res.json({ csrf, user: req.user ? userDTO(req.user) : null, firebase: publicFirebaseConfig(req.app.locals.cfg), siteImages: siteImagesDTO(settings), schemes: schemes.map(schemeDTO), elig });
 }));
 
 // ---- scheme list and detail (published only)

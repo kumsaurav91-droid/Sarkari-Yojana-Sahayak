@@ -2,7 +2,6 @@
 // Per criterion: MATCHED | NOT_MET | UNKNOWN. Overall precedence: UNABLE, NOT_MET, MORE_INFO, MATCHED.
 
 // ---------------------------------------------------------------- 1. engine: evaluate one scheme against a profile
-// Per criterion: MATCHED | NOT_MET | UNKNOWN. Overall precedence: UNABLE, then NOT_MET, then MORE_INFO, then MATCHED.
 
 function ageFromDob(dob, today = new Date()) {
   if (!dob) return undefined;
@@ -52,7 +51,6 @@ function evaluateScheme(scheme, profile = {}, today = new Date()) {
 }
 
 // ---------------------------------------------------------------- 2. ranker: score = relevance (0-40) + eligibility (0-40) + completeness (0-20); internal only, never shown as a percentage
-// score = relevance (0-40) + eligibility (0-40) + completeness (0-20)
 
 const isOverdue = (s, today = new Date()) => {
   if (!s.lastVerifiedDate) return false;

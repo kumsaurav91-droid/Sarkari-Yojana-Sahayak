@@ -1,7 +1,7 @@
 // db.js: MongoDB connection and server-side sessions (stored in MongoDB; the browser only holds an opaque HttpOnly cookie).
 const mongoose = require('mongoose');
 const session = require('express-session');
-const MongoStore = require('connect-mongo');
+const { MongoStore } = require('connect-mongo');
 
 async function connect(uri) {
   mongoose.set('strictQuery', true);

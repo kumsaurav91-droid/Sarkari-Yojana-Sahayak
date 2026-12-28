@@ -19,10 +19,9 @@ function toast(m){const t=document.createElement('div');t.className='toast';t.se
 const mount=html=>{$('#app').innerHTML=html;if(window.I18n)I18n.apply();fitClamps($('#app'))};
 const gate=role=>{const u=me();
   if(!u)return`<div class="card auth-card"><h2>Please log in</h2><p class="muted">You need an account to see this page.</p><a class="btn" href="login.html?next=${encodeURIComponent(location.pathname.split('/').pop()+location.search)}">Login</a> <a class="btn o" href="register.html">Register</a></div>`;
-  if(role&&u.role!==role)return`<div class="card auth-card"><h2>403: Not allowed</h2><p class="muted">This area is only for administrators. In the real version this is enforced on the server.</p><a class="btn" href="index.html">Go home</a></div>`;
+  if(role&&u.role!==role)return`<div class="card auth-card"><h2>403: Not allowed</h2><p class="muted">This area is restricted to administrators. Access is enforced on the server.</p><a class="btn" href="index.html">Go home</a></div>`;
   return''};
-// ---- category art & photography ----
-const CAT_STYLE={[CATS[0]]:['#E7F1EE','#0B5D4B'],[CATS[1]]:['#FEF3E2','#B45309'],[CATS[2]]:['#E6EEF9','#1D4E89'],[CATS[3]]:['#F1E8F7','#6B2FA0'],[CATS[4]]:['#EEF0F3','#475467']};
+// ---- category & hero banner photography (Admin > Slider & images overrides fall back to local defaults) ----
 const CAT_IMG={
   [CATS[0]]:'img/categories/education.jpg',
   [CATS[1]]:'img/categories/employment.jpg',
@@ -30,18 +29,28 @@ const CAT_IMG={
   [CATS[3]]:'img/categories/women-health.jpg',
   [CATS[4]]:'img/categories/agriculture.jpg'
 };
-const ART=[`<polygon points="60,18 98,36 60,54 22,36" fill="C"/><path d="M38 46v14c0 6 44 6 44 0V46L60 56z" fill="C" opacity=".75"/><rect x="96" y="36" width="3" height="22" fill="C"/><circle cx="97.5" cy="60" r="4" fill="C"/>`,
-`<rect x="26" y="30" width="68" height="40" rx="5" fill="C"/><path d="M48 30v-6a4 4 0 014-4h16a4 4 0 014 4v6" fill="none" stroke="C" stroke-width="5"/><rect x="26" y="46" width="68" height="4" fill="#fff" opacity=".6"/><rect x="55" y="42" width="10" height="12" rx="2" fill="#fff"/>`,
-`<ellipse cx="60" cy="62" rx="30" ry="8" fill="C" opacity=".45"/><ellipse cx="60" cy="54" rx="30" ry="8" fill="C" opacity=".7"/><circle cx="60" cy="36" r="22" fill="C"/><text x="60" y="45" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="Arial">₹</text>`,
-`<path d="M60 66C30 48 28 28 44 24c8-2 14 3 16 8 2-5 8-10 16-8 16 4 14 24-16 42z" fill="C"/><rect x="56" y="34" width="8" height="20" fill="#fff"/><rect x="50" y="40" width="20" height="8" fill="#fff"/>`,
-`<polygon points="60,14 102,42 18,42" fill="C"/><rect x="28" y="42" width="64" height="30" fill="C" opacity=".6"/><rect x="52" y="52" width="16" height="20" fill="#fff"/><circle cx="100" cy="16" r="7" fill="C" opacity=".5"/>`];
-
-const catArt=(c,w=120)=>{
-  const i=Math.max(0,CATS.indexOf(c)),[bg,fg]=CAT_STYLE[CATS[i]]||['#EEF0F3','#475467'];
-  const src=CAT_IMG[c];
-  if(src)return`<img class="art" src="${src}" alt="${esc(CATS[i])}" width="${w}" height="${Math.round(w*2/3)}" loading="lazy">`;
-  return`<svg class="art" viewBox="0 0 120 80" width="${w}" role="img" aria-label="${esc(CATS[i])}"><rect width="120" height="80" fill="${bg}"/>${ART[i].replace(/="C"/g,'="'+fg+'"')}</svg>`;
+const catImgUrl=c=>{
+  const label=CATS.includes(c)?c:CATS[0];
+  const custom=S.siteImages&&S.siteImages.categories&&S.siteImages.categories[label];
+  return custom||CAT_IMG[label]||CAT_IMG[CATS[0]];
 };
+const bannerImgUrl=s=>{
+  const cat=CATS.includes(s.cat)?s.cat:CATS[0];
+  const customBanner=S.siteImages&&S.siteImages.banners&&S.siteImages.banners[cat];
+  return s.bannerUrl||customBanner||catImgUrl(cat);
+};
+const catArt=(c,w=120)=>{
+  const label=CATS.includes(c)?c:CATS[0];
+  const src=catImgUrl(label),fallback=CAT_IMG[label]||CAT_IMG[CATS[0]];
+  return`<img class="art" src="${esc(src)}" data-fallback="${esc(fallback)}" alt="${esc(label)}" width="${w}" height="${Math.round(w*2/3)}" loading="lazy">`;
+};
+// Graceful image fallback for custom external URLs (zero inline onerror handlers)
+document.addEventListener('error',e=>{
+  const el=e.target;
+  if(el&&el.tagName==='IMG'&&el.dataset&&el.dataset.fallback&&el.getAttribute('src')!==el.dataset.fallback){
+    el.setAttribute('src',el.dataset.fallback);
+  }
+},true);
 // ---- outline icons for the "Who is it for?" cards ----
 const ICON={
   cap:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 10v6"/>',
@@ -72,15 +81,30 @@ const fitClamps=(root=document)=>{[...root.querySelectorAll('.scard p.clamp')].f
 window.addEventListener('load',()=>fitClamps());
 // ---- scheme card (used on home, schemes list, saved list) ----
 const card=s=>{const u=me(),e=u?S.elig[s.id]:null;
-  return`<article class="card scard"><div class="tags">${vchip(s)}${e?chip(OV[e][0],OV_SHORT[e]):''}<span class="tag">${esc(s.cat)}</span></div><h3><a href="${href.scheme(s.id)}">${esc(s.name)}</a></h3><p class="clamp">${esc(s.summary)}</p><a class="more" href="${href.scheme(s.id)}" hidden>more</a><div class="scard-meta"><div><b>Benefit</b><span>${esc(s.amount||'Not yet verified')}</span></div><div><b>Last date</b><span>${dtxt(s)}</span></div></div><div class="scard-act"><a class="btn sm" href="${href.scheme(s.id)}">View details</a><button class="btn o sm" data-save="${s.id}">${isSaved(s.id)?'Saved ✓':'Save'}</button></div></article>`};
+  return`<article class="card scard"><div class="scard-top"><div class="scard-badges">${vchip(s)}${e?chip(OV[e][0],OV_SHORT[e]):''}</div><span class="scard-cat">${esc(s.cat)}</span></div><h3><a href="${href.scheme(s.id)}">${esc(s.name)}</a></h3><p class="clamp">${esc(s.summary)}</p><a class="more" href="${href.scheme(s.id)}" hidden>more</a><div class="scard-meta"><div><b>Benefit</b><span>${esc(s.amount||'Not yet verified')}</span></div><div><b>Last date</b><span>${dtxt(s)}</span></div></div><div class="scard-act"><a class="btn sm" href="${href.scheme(s.id)}">View details</a><button class="btn o sm" data-save="${s.id}">${isSaved(s.id)?'Saved ✓':'Save'}</button></div></article>`};
 const isSaved=id=>{const u=me();return !!(u&&u.saved.includes(String(id)))};
 // ---- legal / document pages: builds the table of contents from the page's h2 headings ----
 const Legal={
+  pages:[['terms.html','Terms & Conditions'],['privacy.html','Privacy Policy'],['disclaimer.html','Disclaimer'],['policy.html','Data & verification policy'],['about.html','About us'],['contact.html','Contact us']],
   init(){
     const body=$('.doc-body'),toc=$('#toc');if(!body)return;
     const hs=$$('h2',body);hs.forEach((h,i)=>{h.id=h.id||'s'+(i+1)});
-    if(toc)toc.innerHTML='<h4>On this page</h4>'+hs.map((h,i)=>`<a href="#${h.id}">${i+1}. ${esc(h.textContent)}</a>`).join('');
-    if('IntersectionObserver'in window&&toc){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('a',toc).forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-90px 0px -70% 0px'});hs.forEach(h=>io.observe(h))}
+    if(toc){
+      toc.innerHTML='<h4>On this page</h4>'+hs.map((h,i)=>`<a href="#${h.id}"${i===0?' class="on"':''}><span>${String(i+1).padStart(2,'0')}</span><span>${esc(h.textContent)}</span></a>`).join('');
+    }
+    if('IntersectionObserver'in window&&toc){
+      const io=new IntersectionObserver(es=>es.forEach(e=>{
+        if(e.isIntersecting){$$('a',toc).forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}
+      }),{rootMargin:'-90px 0px -70% 0px'});
+      hs.forEach(h=>io.observe(h));
+    }
+    if(!$('.doc-nav-strip',body)){
+      const cur=Layout.file();
+      const strip=document.createElement('div');
+      strip.className='doc-nav-strip no-print';
+      strip.innerHTML=`<div class="doc-nav-lbl">Related documents</div><div class="doc-nav-links">${this.pages.map(p=>`<a href="${p[0]}"${p[0]===cur?' class="on" aria-current="page"':''}>${p[1]}</a>`).join('')}</div>`;
+      body.appendChild(strip);
+    }
   }
 };
 
@@ -104,18 +128,44 @@ const I18n={
 // ======================================================================
 // for the browser session and draws it. All text is escaped; links are built from scheme ids we received, never from answer text.
 const Chat={
-  key:'sys_chat_v6',pending:false,onUpdate:null,
+  key:'sys_chat_v8',pending:false,onUpdate:null,
+  fmt(raw){
+    // Safe markdown-to-HTML: escapes all HTML first, then renders paragraphs, lists and bold labels cleanly.
+    const normalized=String(raw||'')
+      .replace(/\r\n/g,'\n')
+      .replace(/([^\n])\s+\*\s+(?=\*\*)/g,'$1\n- ')
+      .replace(/([^\n])\s+(?=\d+\.\s+\*\*)/g,'$1\n');
+    const inline=s=>esc(s)
+      .replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>')
+      .replace(/(^|\s)\*([^*\n]+)\*(?=\s|$|[.,;:!?])/g,'$1<strong>$2</strong>');
+    const lines=normalized.split('\n').map(l=>l.trim()).filter(Boolean);
+    const blocks=[];let list=null,type=null;
+    const flush=()=>{if(list&&list.length){blocks.push(`<${type} class="chat-list">${list.map(i=>`<li>${i}</li>`).join('')}</${type}>`);list=null;type=null}};
+    for(const line of lines){
+      const ul=line.match(/^[-*•]\s+(.+)$/);
+      const ol=line.match(/^\d+\.\s+(.+)$/);
+      if(ul){if(type!=='ul'){flush();list=[];type='ul'}list.push(inline(ul[1]));continue}
+      if(ol){if(type!=='ol'){flush();list=[];type='ol'}list.push(inline(ol[1]));continue}
+      flush();
+      const next=line.match(/^(?:next step|agla kadam|अगला कदम)\s*:\s*(.+)$/i);
+      if(next){blocks.push(`<p class="chat-next"><strong>Next step:</strong> ${inline(next[1])}</p>`);continue}
+      blocks.push(`<p class="chat-p">${inline(line)}</p>`);
+    }
+    flush();
+    return blocks.join('');
+  },
   hello(){
     return{
       b:1,
       h:`<div class="chat-welcome">
-        <p style="margin:0 0 10px">Namaste! Ask about schemes in Hindi, English or Hinglish. I answer only from our records and I do not decide eligibility.</p>
-        <div class="chat-rec-prompt">💡 <b>Recommended questions:</b></div>
+        <div class="chat-meta"><span class="chat-src">Assistant</span></div>
+        <p class="chat-p">Namaste. Ask about Central Government schemes in Hindi, English or Hinglish. Answers come only from our scheme records.</p>
+        <div class="chat-rec-prompt">Popular questions</div>
         <div class="chat-chips-inline">
-          <button type="button" class="chat-chip-btn" data-widgetq="Mujhe scholarship chahiye">🎓 Scholarships</button>
-          <button type="button" class="chat-chip-btn" data-widgetq="Kisan ke liye yojana">🌾 PM Kisan</button>
-          <button type="button" class="chat-chip-btn" data-widgetq="Loan for students">💼 Mudra Loan</button>
-          <button type="button" class="chat-chip-btn" data-widgetq="Health insurance for family">🏥 Ayushman Bharat</button>
+          <button type="button" class="chat-chip-btn" data-widgetq="Mujhe scholarship chahiye">Scholarships</button>
+          <button type="button" class="chat-chip-btn" data-widgetq="Kisan ke liye yojana">Farmer schemes</button>
+          <button type="button" class="chat-chip-btn" data-widgetq="Loan for students">Education &amp; business loans</button>
+          <button type="button" class="chat-chip-btn" data-widgetq="Health insurance for family">Health cover</button>
         </div>
       </div>`
     };
@@ -125,14 +175,18 @@ const Chat={
   clear(){try{sessionStorage.removeItem(this.key)}catch(e){}},
   html(){
     const l=this.log();
-    return l.map((m,idx)=>`<div class="${m.b?'bot':'me'} ${idx===l.length-1&&m.b&&m.anim?'bot-animated':''}">${m.h}</div>`).join('')+(this.pending?'<div class="bot bot-typing" aria-label="Thinking"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>':'');
+    return l.map((m,idx)=>`<div class="${m.b?'bot':'me'} ${idx===l.length-1&&m.b&&m.anim?'bot-animated':''}">${m.h}</div>`).join('')+(this.pending?'<div class="bot bot-typing" aria-label="Preparing reply"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>':'');
   },
   suggestions:['Mujhe scholarship chahiye','Skill training schemes','Loan for students','Kisan ke liye yojana','Health insurance for family'],
   render(r){
     const shortLabel={'Strong potential match':'Strong match','Potential match requiring additional information':'Needs more info','Lower-priority alternative':'Alternative','Criteria not met':'Not met'};
-    const links=(r.schemes||[]).map(s=>`<div class="chat-scheme-card"><a href="${href.scheme(s.id)}" class="chat-scheme-name">${esc(s.name)}</a><span class="chip xs ${LC[s.label]||'na'}">${esc(shortLabel[s.label]||s.label)}</span></div>`).join('');
-    const fu={login:'<div style="margin-top:10px"><a class="btn sm" href="login.html">Login to personalize</a></div>',profile:'<div style="margin-top:10px"><a class="btn o sm" href="account.html?tab=profile">Update your profile</a></div>',recommendations:'<div style="margin-top:10px"><a class="btn o sm" href="recommendations.html">See all recommendations</a></div>'}[r.followUp]||'';
-    return `<div class="chat-text">${esc(r.text)}</div>`+(links?`<div class="chat-schemes-wrap">${links}</div>`:'')+fu+(r.disclaimer?`<div class="small muted" style="margin-top:8px">${esc(r.disclaimer)}</div>`:'');
+    const meta=r.source==='ai'
+      ? '<div class="chat-meta"><span class="chat-src">Assistant</span><span class="chat-src-note">Based on scheme records</span></div>'
+      : '<div class="chat-meta"><span class="chat-src">Assistant</span></div>';
+    const links=(r.schemes||[]).map(s=>`<a href="${href.scheme(s.id)}" class="chat-scheme-card"><div class="chat-scheme-main"><span class="chat-scheme-name">${esc(s.name)}</span><span class="chat-scheme-sub">View details &amp; check eligibility →</span></div><span class="chip xs ${LC[s.label]||'na'}">${esc(shortLabel[s.label]||s.label)}</span></a>`).join('');
+    const fu={login:'<a class="btn sm" href="login.html">Login to personalize</a>',profile:'<a class="btn o sm" href="account.html?tab=profile">Update your profile</a>',recommendations:'<a class="btn o sm" href="recommendations.html">See all recommendations</a>'}[r.followUp]||'';
+    const foot=(fu||r.disclaimer)?`<div class="chat-foot">${fu?`<div class="chat-actions">${fu}</div>`:''}${r.disclaimer?`<div class="chat-disclaimer">${esc(r.disclaimer)}</div>`:''}</div>`:'';
+    return `${meta}<div class="chat-text">${this.fmt(r.text)}</div>`+(links?`<div class="chat-schemes-section"><div class="chat-schemes-label">Matched schemes</div><div class="chat-schemes-wrap">${links}</div></div>`:'')+foot;
   },
   async ask(text){
     const l=this.log();l.push({b:0,h:esc(text)});this.put(l);this.pending=true;this.onUpdate&&this.onUpdate();
@@ -152,11 +206,61 @@ const Layout={
   file(){return location.pathname.split('/').pop()||'index.html'},
   active(h){const f=this.file();return f===h||(h==='schemes.html'&&f==='scheme.html')||(h==='eligibility.html'&&f==='recommendations.html')},
   logo(){return`<a class="logo" href="index.html" aria-label="${SITE.name} home"><svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="#0b5d4b"/><path d="M8 9h20v3H8zM8 15h12v3H8z" fill="#fff" opacity=".55"/><path d="M10 25l5 5 11-13" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="square"/></svg><span class="lt"><b>${SITE.name}</b><small>${SITE.nameHi}</small></span></a>`},
-  header(){const u=me();
+  userMenu(u,isAdminPage=false){
+    const init=(u.name||u.email||'U').trim().split(/\s+/).map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const avHtml=(cls='')=>u.avatarUrl
+      ? `<span class="dd-av ${cls} has-img" aria-hidden="true"><img src="${esc(u.avatarUrl)}" alt="" referrerpolicy="no-referrer"></span>`
+      : `<span class="dd-av ${cls}" aria-hidden="true">${esc(init)}</span>`;
+    const ic={
+      acc:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+      adm:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V7l8-4z"/></svg>',
+      prof:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>',
+      out:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="square" aria-hidden="true"><path d="M9 4H4v16h5M16 8l4 4-4 4M20 12H9"/></svg>'
+    };
+    return`<div class="dd"><button type="button" class="dd-trigger" aria-haspopup="menu">${avHtml('')}<span class="dd-name">${esc(u.name)}</span><span class="dd-caret" aria-hidden="true">▾</span></button><div class="dd-menu" role="menu">
+      <div class="dd-head">${avHtml('lg')}<div class="dd-id"><b>${esc(u.name)}</b><small>${esc(u.email)}</small></div></div>
+      <div class="dd-items">
+        <a href="account.html" role="menuitem">${ic.acc}<span>My account</span></a>
+        ${!isAdminPage&&u.role==='admin'?`<a href="admin.html" role="menuitem">${ic.adm}<span>Admin panel</span></a>`:''}
+        <a href="account.html?tab=profile" role="menuitem">${ic.prof}<span>Profile</span></a>
+      </div>
+      <div class="dd-sep"></div>
+      <button type="button" class="dd-out" data-out role="menuitem">${ic.out}<span>Logout</span></button>
+    </div></div>`;
+  },
+  header(){
+    const page=document.body.dataset.page;
+    if(page==='login'||page==='register'||page==='auth-action'){
+      return S.offline?'<div class="notice red" style="margin:0"><b>Cannot reach the server.</b><p>Please check that the server is running and refresh the page.</p></div>':'';
+    }
+    const u=me();
+    if(page==='admin'){
+      return`${S.offline?'<div class="notice red" style="margin:0"><b>Cannot reach the server.</b><p>Please check that the server is running and refresh the page.</p></div>':''}<header class="top adm-top"><div class="container">${this.logo()}<span class="adm-top-badge">Admin console</span><div class="auth"><a class="btn o sm" href="index.html" target="_blank" rel="noopener">View site ↗</a>${u?this.userMenu(u,true):''}</div></div></header>`;
+    }
     return`${S.offline?'<div class="notice red" style="margin:0"><b>Cannot reach the server.</b><p>Please check that the server is running and refresh the page.</p></div>':''}<div class="strip"><div class="container"><span>Independent project. Not an official government website.</span><span class="langs"><button data-lang="hi">हिंदी</button>|<button data-lang="en">English</button></span></div></div>
-<header class="top"><div class="container">${this.logo()}<nav class="nav" aria-label="Main">${this.nav.map(n=>`<a href="${n[1]}" class="${this.active(n[1])?'on':''}">${n[0]}</a>`).join('')}</nav>
-<div class="auth">${u?`<div class="dd"><a class="btn o sm" href="account.html">${esc(u.name)} ▾</a><div class="dd-menu"><a href="account.html">My account</a>${u.role==='admin'?'<a href="admin.html"><b>Admin panel</b></a>':''}<a href="account.html?tab=profile">Profile</a><button data-out>Logout</button></div></div>`:'<a class="btn o sm" href="login.html">Login</a><a class="btn sm" href="register.html">Register</a>'}</div>
-<button class="menu-btn" data-menu aria-label="Open menu" aria-expanded="false">☰</button></div></header>`},
+<header class="top">
+  <div class="hd-bar"><div class="container">
+    ${this.logo()}
+    <nav class="nav" aria-label="Main">${this.nav.map(n=>`<a href="${n[1]}" class="${this.active(n[1])?'on':''}">${n[0]}</a>`).join('')}</nav>
+    <div class="hd-right">
+      <button type="button" class="hd-s-toggle" data-search-toggle aria-label="Search schemes" aria-expanded="false" aria-controls="hd-search-drop">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <div class="auth">${u?this.userMenu(u,false):'<a class="hd-login" href="login.html">Login</a><a class="btn sm hd-reg" href="register.html">Register</a>'}</div>
+      <button type="button" class="menu-btn" data-menu aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div></div>
+  <div class="hd-search-drop" id="hd-search-drop" aria-hidden="true">
+    <div class="container">
+      <form data-act="hsearch" class="hd-search" role="search">
+        <svg class="hd-s-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input name="q" type="search" value="${esc(Q.get('q')||'')}" placeholder="Search schemes by name, benefit or keyword (e.g. scholarship, kisan, loan)..." aria-label="Search schemes">
+        <button type="submit" class="btn sm">Search</button>
+        <button type="button" class="hd-s-close" data-search-close aria-label="Close search">×</button>
+      </form>
+    </div>
+  </div>
+</header>`},
   footer(){return`<footer class="footer"><div class="container"><div class="fcols">
 <div>${this.logo()}<p style="margin-top:14px">Helps students, job seekers and families find Central Government schemes. An independent project, not affiliated with any government body.</p></div>
 <div><h4>Explore</h4><a href="schemes.html">Schemes</a><a href="eligibility.html">Check eligibility</a><a href="recommendations.html">Recommendations</a><a href="chat.html">Chatbot</a><a href="how-it-works.html">How it works</a><a href="faq.html">FAQ</a></div>
@@ -175,14 +279,45 @@ const Layout={
     <button class="btn" aria-label="Send"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
   </form>
 </div>`},
+  bindHeaderSearch(){
+    const btn=$('[data-search-toggle]'),drop=$('#hd-search-drop'),hd=$('#hd header.top');
+    if(!btn||!drop||!hd)return;
+    const inp=$('input',drop);
+    let closeT=null;
+    const clearT=()=>{if(closeT){clearTimeout(closeT);closeT=null}};
+    const open=()=>{
+      clearT();
+      if(!drop.classList.contains('open')){
+        drop.classList.add('open');
+        drop.setAttribute('aria-hidden','false');
+        btn.setAttribute('aria-expanded','true');
+        document.body.classList.remove('menu-open');
+      }
+      if(inp)setTimeout(()=>inp.focus({preventScroll:true}),60);
+    };
+    const scheduleClose=()=>{
+      clearT();
+      closeT=setTimeout(()=>{
+        if(drop.dataset.pinned==='1')return;
+        if(inp&&document.activeElement===inp&&inp.value.trim())return;
+        drop.classList.remove('open');
+        drop.setAttribute('aria-hidden','true');
+        btn.setAttribute('aria-expanded','false');
+      },260);
+    };
+    btn.addEventListener('mouseenter',open);
+    drop.addEventListener('mouseenter',clearT);
+    btn.addEventListener('mouseleave',scheduleClose);
+    drop.addEventListener('mouseleave',scheduleClose);
+  },
   init(){
-    if($('#hd'))$('#hd').innerHTML=this.header();
+    if($('#hd')){$('#hd').innerHTML=this.header();this.bindHeaderSearch()}
     if($('#ft'))$('#ft').innerHTML=this.footer();
     let ck=$('#ck');if(!ck){ck=document.createElement('div');ck.id='ck';document.body.appendChild(ck)}
     const ok=localStorage.getItem('sys_cookie')==='1';ck.innerHTML=ok?'':'<div class="cookie"><span>We use a session cookie to keep you logged in. <a href="privacy.html#cookies">Learn more</a></span><button class="btn sm" data-cookie>OK</button></div>';
     document.body.classList.toggle('has-cookie',!ok);
     let w=$('#widget');if(!w){w=document.createElement('div');w.id='widget';document.body.appendChild(w)}
-    if(this.file()==='chat.html')w.innerHTML='';else{w.innerHTML=this.widget();this.fillWidget()}
+    if(this.file()==='chat.html'||document.body.dataset.page==='admin')w.innerHTML='';else{w.innerHTML=this.widget();this.fillWidget()}
     this.fillSite();this.syncLang();if($('.doc-body'))Legal.init();I18n.apply();
   },
   fillWidget(){const m=$('#wmsgs');if(m){m.innerHTML=Chat.html();m.scrollTop=m.scrollHeight}},
@@ -194,7 +329,7 @@ const Layout={
 // global click and submit handlers
 // ======================================================================
 document.addEventListener('click',async e=>{
-  const t=e.target.closest('[data-save],[data-out],[data-lang],[data-cookie],[data-menu],[data-print],[data-copy],[data-tab],[data-widget],[data-widgetq],[data-widgetclear]');if(!t)return;
+  const t=e.target.closest('[data-save],[data-out],[data-lang],[data-cookie],[data-menu],[data-search-toggle],[data-search-close],[data-print],[data-copy],[data-tab],[data-widget],[data-widgetq],[data-widgetclear]');if(!t)return;
   const d=t.dataset,u=me();
   if('save'in d){e.preventDefault();
     if(!u){go('login.html?next='+encodeURIComponent(Layout.file()+location.search));return}
@@ -205,20 +340,25 @@ document.addEventListener('click',async e=>{
       if(window.onSaveChange)onSaveChange(id,!was)}
     catch(err){toast(err.message)}}
   if('out'in d){e.preventDefault();try{await API.post('/api/auth/logout')}catch(err){}go('index.html')}
-  if('lang'in d)I18n.set(d.lang);
+  if('lang'in d){I18n.set(d.lang);if(u){API.put('/api/profile',{lang:d.lang,profile:u.profile}).then(r=>{S.user=r.user}).catch(()=>{})}}
   if('cookie'in d){localStorage.setItem('sys_cookie','1');$('#ck').innerHTML='';document.body.classList.remove('has-cookie')}
   if('menu'in d){const o=document.body.classList.toggle('menu-open');t.setAttribute('aria-expanded',o)}
+  if('searchToggle'in d){const drop=$('#hd-search-drop');if(drop){const pin=!drop.classList.contains('open')||drop.dataset.pinned!=='1';if(pin){drop.classList.add('open');drop.setAttribute('aria-hidden','false');drop.dataset.pinned='1';t.setAttribute('aria-expanded','true');document.body.classList.remove('menu-open');const i=$('input',drop);if(i)setTimeout(()=>{i.focus();i.select()},60)}else{drop.classList.remove('open');drop.setAttribute('aria-hidden','true');drop.dataset.pinned='0';t.setAttribute('aria-expanded','false')}}}
+  if('searchClose'in d){const drop=$('#hd-search-drop'),btn=$('[data-search-toggle]');if(drop){drop.classList.remove('open');drop.setAttribute('aria-hidden','true');drop.dataset.pinned='0'}if(btn){btn.setAttribute('aria-expanded','false');btn.focus()}}
   if('print'in d)window.print();
   if('copy'in d){navigator.clipboard&&navigator.clipboard.writeText(location.href);toast('Link copied')}
   if('tab'in d){e.preventDefault();const box=t.closest('[data-tabs]')||document;$$('.tp',box).forEach(x=>x.hidden=x.id!=='tp-'+d.tab);$$('[data-tab]',box).forEach(x=>x.classList.toggle('on',x===t))}
   if('widget'in d){const p=$('.fpanel');p.hidden=!p.hidden;const fab=$('.fab');if(fab)fab.style.display=p.hidden?'':'none';if(!p.hidden){Layout.fillWidget();const i=$('input',p);i&&i.focus()}}
   if('widgetclear'in d){e.preventDefault();Chat.clear();Layout.fillWidget();toast('Chat cleared')}
-  if('widgetq'in d){e.preventDefault();const q=d.widgetq;if(q){Chat.onUpdate=()=>{Layout.fillWidget();I18n.apply()};await Chat.ask(q)}}
+  if('widgetq'in d){e.preventDefault();const q=d.widgetq;if(q&&!Chat.pending){if($('#wmsgs'))Chat.onUpdate=()=>{Layout.fillWidget();I18n.apply()};await Chat.ask(q)}}
 });
 document.addEventListener('submit',async e=>{
   const f=e.target;
   if(f.dataset.act==='hsearch'){e.preventDefault();go('schemes.html?q='+encodeURIComponent(new FormData(f).get('q')||''))}
-  if(f.hasAttribute('data-widgetform')){e.preventDefault();const i=f.t,v=i.value.trim();if(!v)return;i.value='';Chat.onUpdate=()=>{Layout.fillWidget();I18n.apply()};await Chat.ask(v)}
+  if(f.hasAttribute('data-widgetform')){e.preventDefault();const i=f.t,v=i.value.trim();if(!v||Chat.pending)return;i.value='';if($('#wmsgs'))Chat.onUpdate=()=>{Layout.fillWidget();I18n.apply()};await Chat.ask(v)}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){const drop=$('#hd-search-drop'),btn=$('[data-search-toggle]');if(drop&&drop.classList.contains('open')){drop.classList.remove('open');drop.setAttribute('aria-hidden','true');drop.dataset.pinned='0';if(btn){btn.setAttribute('aria-expanded','false');btn.focus()}}}
 });
 // Layout needs the user from the server, so it starts after the bootstrap request finishes.
 ready.then(()=>Layout.init());

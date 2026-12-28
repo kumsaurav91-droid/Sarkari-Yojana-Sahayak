@@ -1,21 +1,8 @@
-# Dependencies
 node_modules/
-
-# Environment variables & secrets (keep .env.example committed)
 .env
-.env.*
-!.env.example
-
-# Logs
 *.log
-
-# Test coverage & database dumps
-coverage/
-dumps/
-
-# OS & editor files
+*.bak
 .DS_Store
 Thumbs.db
-Desktop.ini
-.vscode/
-.idea/
+coverage/
+dumps/

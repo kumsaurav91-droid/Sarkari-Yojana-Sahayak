@@ -1,7 +1,7 @@
 // core.js: shared data and helpers for every page: constants (labels, dropdown lists), the in-memory cache of server data, and the API client.
 
 // ======================================================================
-// constants: labels and vocabularies (keep in sync with src/config.js; tests check this)
+// constants: labels and vocabularies (keep in sync with src/lists.js; tests check this)
 // ======================================================================
 // @@constants-start
 const CATS=['Education and scholarships','Employment and business','Financial inclusion and security','Women and health','Agriculture and housing'];
@@ -10,6 +10,10 @@ const OPT={
   educationLevel:['Class 8','Class 9 to 11','Class 12','Diploma','Undergraduate','Postgraduate','Not studying'],
   occupation:['Student','Job seeker','Self-employed','Farmer','Street vendor','Homemaker','Other'],
   gender:['Female','Male','Other'],
+  areaType:['Rural','Urban'],
+  rationCard:['Yes','No','Not sure'],
+  socialCategory:['General','OBC','SC','ST','EWS','Prefer not to say'],
+  disabilityStatus:['Yes','No','Prefer not to say'],
   target:['Student','Job seeker','Entrepreneur','Women','Farmer','Everyone']
 };
 const LBL={age:'Date of birth',state:'State',educationLevel:'Education level',occupation:'Occupation',gender:'Gender',annualFamilyIncome:'Annual family income',note:'Manual check'};
@@ -41,7 +45,7 @@ const groupById=id=>{
 // ======================================================================
 // store: cache of what the server sent at page load, plus small helpers
 // ======================================================================
-const S={schemes:[],user:null,elig:{},offline:false};
+const S={schemes:[],user:null,firebase:null,siteImages:{categories:{},banners:{}},elig:{},offline:false};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const Q=new URLSearchParams(location.search);
@@ -68,7 +72,7 @@ const API={
   },
   get(u){return this.req('GET',u)},post(u,b={}){return this.req('POST',u,b)},put(u,b={}){return this.req('PUT',u,b)},del(u,b={}){return this.req('DELETE',u,b)},
   async boot(){
-    try{const d=await this.req('GET','/api/bootstrap');this.csrf=d.csrf;S.schemes=d.schemes;S.user=d.user;S.elig=d.elig||{}}
+    try{const d=await this.req('GET','/api/bootstrap');this.csrf=d.csrf;S.schemes=d.schemes;S.user=d.user;S.firebase=d.firebase||null;S.siteImages=d.siteImages||{categories:{},banners:{}};S.elig=d.elig||{}}
     catch(e){S.offline=true}
   }
 };

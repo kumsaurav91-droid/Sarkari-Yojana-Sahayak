@@ -17,6 +17,12 @@ test('detects intents in English, Hinglish and Devanagari', () => {
   assert.deepEqual(detectIntents('kisan ke liye yojana'), ['Agriculture and housing']);
   assert.ok(detectIntents('मुझे नौकरी के लिए प्रशिक्षण योजना').includes('Employment and business'));
 });
+test('detects intents even with common spelling typos', () => {
+  assert.deepEqual(detectIntents('im 18 suggest some scolarship'), ['Education and scholarships']);
+  assert.deepEqual(detectIntents('kissan ke liye yojana'), ['Agriculture and housing']);
+  assert.deepEqual(detectIntents('helth insuranc scheme'), ['Women and health', 'Financial inclusion and security']);
+  assert.deepEqual(detectIntents('tell me about the blue moon for martians'), []);
+});
 test('normalize handles case, punctuation and unicode', () => assert.equal(normalize('  Scholarship!!  for   B.Tech? '), 'scholarship for b tech'));
 test('ML-5: ambiguous question gets a clarifying question', async () => {
   const r = await respond({ ...base, message: 'scholarship ya loan?' });

@@ -58,7 +58,7 @@ function getProvider(ai) {
   if (ai.provider === 'gemini') return new GeminiProvider(ai);
   console.warn('Unknown AI_PROVIDER "%s". Running without AI.', ai.provider);
   return null;
-};
+}
 
 // ---------------------------------------------------------------- per-user daily cap
 class DailyQuota {
