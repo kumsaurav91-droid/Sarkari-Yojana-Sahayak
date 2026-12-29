@@ -3,12 +3,12 @@ const SITE={
   name:'Sarkari Yojana Sahayak',
   nameHi:'सरकारी योजना सहायक',
   tagline:'Find Central Government schemes, check eligibility, apply on the official site',
-  company:'[Company name]',
-  email:'[support email]',
-  phone:'[phone number]',
-  address:'[registered address]',
-  grievance:'[Grievance Officer name and email]',
-  website:'[website address]',
-  updated:'31 October 2026',
-  version:'1.0'
+  company:'Sarkari Yojana Sahayak Project Team',
+  email:'sarkariyojanasahayak.project@gmail.com',
+  phone:'Available via email or contact form',
+  address:'Greater Noida, Uttar Pradesh, India',
+  grievance:'Project Maintainer (sarkariyojanasahayak.project@gmail.com)',
+  website:'Sarkari Yojana Sahayak (v2.0)',
+  updated:'28 December 2026',
+  version:'2.0'
 };

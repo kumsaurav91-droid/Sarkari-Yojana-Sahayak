@@ -1,0 +1,25 @@
+# AWS App Runner deployment configuration for Sarkari Yojana Sahayak
+# Reference: docs/AWS_DEPLOYMENT.md
+version: 1.0
+runtime: nodejs22
+
+build:
+  commands:
+    build:
+      - npm ci --omit=dev
+
+run:
+  command: npm start
+  network:
+    # App Runner automatically injects PORT=3000 from network.port; do not set PORT under env.
+    port: 3000
+  env:
+    - name: NODE_ENV
+      value: "production"
+  # Set MONGODB_URI, SESSION_SECRET (32+ chars), and optional AI_* / FIREBASE_* variables
+  # either in the App Runner Console Configuration tab or via `secrets:` ARNs below:
+  # secrets:
+  #   - name: MONGODB_URI
+  #     value-from: "arn:aws:ssm:ap-south-1:<account-id>:parameter/sarkari-yojana/prod/MONGODB_URI"
+  #   - name: SESSION_SECRET
+  #     value-from: "arn:aws:ssm:ap-south-1:<account-id>:parameter/sarkari-yojana/prod/SESSION_SECRET"

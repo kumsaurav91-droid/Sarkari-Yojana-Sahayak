@@ -9,12 +9,19 @@ const profile = new Schema({
   educationLevel: { type: String, enum: L.EDUCATION },
   occupation: { type: String, enum: L.OCCUPATION },
   annualFamilyIncome: { type: Number, min: 0 },
-  gender: { type: String, enum: L.GENDER }
+  gender: { type: String, enum: L.GENDER },
+  areaType: { type: String, enum: L.AREA_TYPES },
+  rationCard: { type: String, enum: L.RATION_CARD },
+  socialCategory: { type: String, enum: L.SOCIAL_CATEGORIES },
+  disabilityStatus: { type: String, enum: L.DISABILITY_STATUS }
 }, { _id: false });
 const User = model('User', new Schema({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
-  passwordHash: { type: String, required: true, select: false }, // never returned unless asked for explicitly
+  passwordHash: { type: String, select: false }, // optional for Firebase accounts; never returned unless asked for explicitly
+  authProvider: { type: String, enum: ['local', 'google', 'firebase'], default: 'local' },
+  firebaseUid: { type: String, unique: true, sparse: true, select: false },
   fullName: { type: String, trim: true, maxlength: 100 },
+  avatarUrl: { type: String, default: '', maxlength: 500 },
   role: { type: String, enum: ['user', 'admin'], default: 'user' }, // set only on the server
   preferredLanguage: { type: String, enum: ['en', 'hi'], default: 'en' },
   isActive: { type: Boolean, default: true },
@@ -46,6 +53,7 @@ const schemeSchema = new Schema({
   benefits: [String], documentsRequired: [String], applicationSteps: [String],
   faq: [{ _id: false, question: String, answer: String }],
   officialUrl: { type: String, default: '' }, // never invented
+  bannerUrl: { type: String, default: '', maxlength: 500 }, // optional custom hero slider image (falls back to category/default image)
   keywords: [String],
   helpline: { type: String, default: '' },
   references: [{ _id: false, label: String, url: String }], // extra official links: guidelines PDF, status check, grievance portal
@@ -56,12 +64,13 @@ const schemeSchema = new Schema({
   reviewIntervalDays: { type: Number, default: 180, min: 1 },
   nextReviewDate: { type: Date, index: true },
   isPublished: { type: Boolean, default: false },
+  isFeatured: { type: Boolean, default: false },
   notes: String
 }, { timestamps: true });
 // "Needs review" is derived from this date, so it cannot go stale in a stored flag.
-schemeSchema.pre('save', function (next) {
+// Synchronous pre-save hook (compatible with Mongoose 8 and Mongoose 9, which removed the next() callback).
+schemeSchema.pre('save', function () {
   this.nextReviewDate = this.lastVerifiedDate ? new Date(this.lastVerifiedDate.getTime() + this.reviewIntervalDays * 864e5) : undefined;
-  next();
 });
 const Scheme = model('Scheme', schemeSchema);
 
@@ -107,7 +116,15 @@ const Message = model('Message', new Schema({
   topic: { type: String, enum: L.TOPICS, default: 'general' },
   schemeId: { type: Schema.Types.ObjectId, ref: 'Scheme' },
   text: { type: String, required: true, maxlength: 3000 },
+  isRead: { type: Boolean, default: false, index: true },
   createdAt: { type: Date, default: Date.now }
 }));
 
-module.exports = { User, Scheme, EligibilityCheck, RecommendationHistory, VerificationLog, Message };
+// ---- Site-wide visual settings (category card & hero banner image overrides editable from Admin > Slider & images)
+const SiteSettings = model('SiteSettings', new Schema({
+  key: { type: String, default: 'default', unique: true },
+  categoryImages: { type: Map, of: String, default: () => ({}) },
+  bannerImages: { type: Map, of: String, default: () => ({}) }
+}, { timestamps: true }));
+
+module.exports = { User, Scheme, EligibilityCheck, RecommendationHistory, VerificationLog, Message, SiteSettings };

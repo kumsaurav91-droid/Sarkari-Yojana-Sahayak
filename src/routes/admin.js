@@ -1,7 +1,7 @@
 // admin.js: scheme management, verification log, review queue, users and messages. Every route needs requireAdmin on the server.
 const router = require('express').Router();
-const { Scheme, User, Message, VerificationLog } = require('../models');
-const { v, HttpError, asyncHandler, schemeDTO, iso, slugify } = require('../utils');
+const { Scheme, User, Message, VerificationLog, EligibilityCheck, RecommendationHistory, SiteSettings } = require('../models');
+const { v, HttpError, asyncHandler, schemeDTO, siteImagesDTO, iso, slugify } = require('../utils');
 const { requireAdmin } = require('../middleware');
 const L = require('../lists');
 
@@ -17,7 +17,11 @@ function parseRules(list) {
     if (operator === 'IN' || operator === 'NOT_IN') { out.valueList = lines(r.list, f + ' list'); if (!out.valueList.length) throw new HttpError(400, f + ': list is required'); }
     if (operator === 'LTE') out.valueMax = v.num(r.max, f + ' max', { optional: false });
     if (operator === 'GTE') out.valueMin = v.num(r.min, f + ' min', { optional: false });
-    if (operator === 'BETWEEN') { out.valueMin = v.num(r.min, f + ' min', { optional: false }); out.valueMax = v.num(r.max, f + ' max', { optional: false }); }
+    if (operator === 'BETWEEN') {
+      out.valueMin = v.num(r.min, f + ' min', { optional: false });
+      out.valueMax = v.num(r.max, f + ' max', { optional: false });
+      if (out.valueMin > out.valueMax) throw new HttpError(400, f + ': min cannot be greater than max');
+    }
     return out;
   });
 }
@@ -32,6 +36,7 @@ function parseScheme(b) {
     targetGroups: (Array.isArray(b.target) ? b.target : []).filter(t => L.TARGETS.includes(t)),
     benefits: lines(b.benefits, 'benefits'), documentsRequired: lines(b.docs, 'documents'), applicationSteps: lines(b.steps, 'steps'), faq,
     officialUrl: v.url(b.url, 'official URL'),
+    bannerUrl: v.imgUrl(b.bannerUrl, 'banner image URL'),
     helpline: v.str(b.helpline, 'helpline', { max: 200 }),
     ministry: v.str(b.ministry, 'ministry', { max: 200 }), launched: v.str(b.launched, 'launched', { max: 100 }),
     overview: v.str(b.overview, 'overview', { max: 3000 }), whoFor: lines(b.whoFor, 'who can apply'), keyPoints: lines(b.keyPoints, 'good to know'),
@@ -39,7 +44,7 @@ function parseScheme(b) {
     keywords: [...new Set(v.str(b.kw, 'keywords', { max: 400 }).toLowerCase().split(/\s+/).filter(Boolean))],
     eligibilityRules: parseRules(b.rules), rulesComplete: v.bool(b.complete),
     verificationStatus: status, lastVerifiedDate: v.date(b.verified, 'last verified date') || null,
-    reviewIntervalDays: v.num(b.interval, 'review interval', { min: 1, max: 1000 }) || 180, isPublished: v.bool(b.pub)
+    reviewIntervalDays: v.num(b.interval, 'review interval', { min: 1, max: 1000 }) || 180, isPublished: v.bool(b.pub), isFeatured: v.bool(b.featured)
   };
 }
 async function uniqueSlug(name) { const base = slugify(name) || 'scheme'; let s = base, n = 2; while (await Scheme.exists({ slug: s })) s = `${base}-${n++}`; return s; }
@@ -48,9 +53,9 @@ const log = (req, scheme, action, oldStatus, note) => VerificationLog.create({ s
 // Date/negation filters are done in JavaScript (25 records). Mongoose's sanitizeFilter, which blocks injection, also rewrites our own $ne/$lt/$or.
 const needsReview = (s, now = new Date()) => s.verificationStatus !== 'verified' || (s.nextReviewDate && s.nextReviewDate < now);
 router.get('/summary', asyncHandler(async (req, res) => {
-  const now = new Date(), [list, users, messages] = await Promise.all([Scheme.find().lean(), User.countDocuments(), Message.countDocuments()]);
+  const now = new Date(), [list, users, msgs] = await Promise.all([Scheme.find().lean(), User.countDocuments(), Message.find({}, 'isRead').lean()]);
   const n = status => list.filter(s => s.verificationStatus === status).length;
-  res.json({ total: list.length, verified: n('verified'), underReview: n('under_review'), needsVerification: n('needs_verification'), overdue: list.filter(s => s.nextReviewDate && s.nextReviewDate < now).length, users, messages });
+  res.json({ total: list.length, verified: n('verified'), underReview: n('under_review'), needsVerification: n('needs_verification'), overdue: list.filter(s => s.nextReviewDate && s.nextReviewDate < now).length, users, messages: msgs.length, unreadMessages: msgs.filter(m => !m.isRead).length });
 }));
 router.get('/schemes', asyncHandler(async (req, res) => { res.json({ schemes: (await Scheme.find().sort({ name: 1 }).lean()).map(schemeDTO) }); }));
 router.get('/review-queue', asyncHandler(async (req, res) => {
@@ -82,6 +87,11 @@ router.post('/schemes/:id/publish', asyncHandler(async (req, res) => { // scheme
   await log(req, s, 'edited', s.verificationStatus, s.isPublished ? 'Published' : 'Unpublished');
   res.json({ scheme: schemeDTO(s) });
 }));
+router.post('/schemes/:id/featured', asyncHandler(async (req, res) => {
+  const s = await Scheme.findById(v.id(req.params.id)); if (!s) throw new HttpError(404, 'Scheme not found');
+  s.isFeatured = v.bool(req.body.featured); await s.save();
+  res.json({ featured: s.isFeatured });
+}));
 router.get('/users', asyncHandler(async (req, res) => {
   const list = await User.find().sort({ createdAt: -1 }).lean();
   res.json({ users: list.map(u => ({ id: String(u._id), name: u.fullName || '', email: u.email, role: u.role, active: u.isActive, created: iso(u.createdAt) })) });
@@ -91,9 +101,75 @@ router.post('/users/:id/toggle', asyncHandler(async (req, res) => {
   const u = await User.findById(id); if (!u) throw new HttpError(404, 'User not found');
   u.isActive = !u.isActive; await u.save(); res.json({ active: u.isActive }); // roles are never changed through the API
 }));
+router.delete('/users/:id', asyncHandler(async (req, res) => {
+  const id = v.id(req.params.id);
+  if (id === String(req.user._id)) throw new HttpError(400, 'You cannot delete your own account.');
+  const u = await User.findById(id); if (!u) throw new HttpError(404, 'User not found');
+  await Promise.all([
+    EligibilityCheck.deleteMany({ userId: u._id }),
+    RecommendationHistory.deleteMany({ userId: u._id }),
+    User.deleteOne({ _id: u._id })
+  ]);
+  res.json({ ok: true });
+}));
 router.get('/messages', asyncHandler(async (req, res) => {
   const list = await Message.find().sort({ createdAt: -1 }).limit(200).populate('schemeId', 'name').lean();
-  res.json({ messages: list.map(m => ({ name: m.name, email: m.email, topic: m.topic, scheme: m.schemeId ? m.schemeId.name : '', text: m.text, at: iso(m.createdAt) })) });
+  res.json({ messages: list.map(m => ({ id: String(m._id), name: m.name, email: m.email, topic: m.topic, scheme: m.schemeId ? m.schemeId.name : '', text: m.text, read: Boolean(m.isRead), at: iso(m.createdAt) })) });
+}));
+router.post('/messages/:id/read', asyncHandler(async (req, res) => {
+  const m = await Message.findById(v.id(req.params.id));
+  if (!m) throw new HttpError(404, 'Message not found');
+  m.isRead = v.bool(req.body.read);
+  await m.save();
+  res.json({ read: m.isRead });
+}));
+router.delete('/messages/:id', asyncHandler(async (req, res) => {
+  const id = v.id(req.params.id);
+  const del = await Message.deleteOne({ _id: id });
+  if (!del.deletedCount) throw new HttpError(404, 'Message not found');
+  res.json({ ok: true });
+}));
+router.get('/media', asyncHandler(async (req, res) => {
+  const [settings, schemes] = await Promise.all([
+    SiteSettings.findOne({ key: 'default' }).lean(),
+    Scheme.find().sort({ name: 1 }).lean()
+  ]);
+  res.json({ siteImages: siteImagesDTO(settings), schemes: schemes.map(schemeDTO) });
+}));
+router.put('/media', asyncHandler(async (req, res) => {
+  const parseMap = (obj, label) => {
+    const out = {};
+    if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
+      for (const cat of L.CATEGORIES) {
+        if (obj[cat] !== undefined) {
+          const clean = v.imgUrl(obj[cat], `${label} (${cat})`);
+          if (clean) out[cat] = clean;
+        }
+      }
+    }
+    return out;
+  };
+  let doc = await SiteSettings.findOne({ key: 'default' });
+  if (!doc) doc = new SiteSettings({ key: 'default' });
+  if (req.body.categories !== undefined) {
+    doc.categoryImages = new Map(Object.entries(parseMap(req.body.categories, 'category image')));
+    // Clear legacy category-level banner overrides when saving the unified Category images section
+    if (req.body.banners === undefined) doc.bannerImages = new Map();
+  }
+  if (req.body.banners !== undefined) {
+    doc.bannerImages = new Map(Object.entries(parseMap(req.body.banners, 'banner image')));
+  }
+  await doc.save();
+  res.json({ siteImages: siteImagesDTO(doc) });
+}));
+router.put('/media/scheme/:id', asyncHandler(async (req, res) => {
+  const s = await Scheme.findById(v.id(req.params.id));
+  if (!s) throw new HttpError(404, 'Scheme not found');
+  if (req.body.bannerUrl !== undefined) s.bannerUrl = v.imgUrl(req.body.bannerUrl, 'banner image URL');
+  if (req.body.summary !== undefined) s.description = v.str(req.body.summary, 'short description', { max: 1500 });
+  if (req.body.featured !== undefined) s.isFeatured = v.bool(req.body.featured);
+  await s.save();
+  res.json({ scheme: schemeDTO(s) });
 }));
 router.get('/logs', asyncHandler(async (req, res) => {
   const list = await VerificationLog.find().sort({ createdAt: -1 }).limit(200).lean();

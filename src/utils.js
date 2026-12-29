@@ -36,7 +36,7 @@ const v = {
     return x;
   },
   num(x, field, { min = 0, max = 1e12, optional = true } = {}) {
-    if (x === undefined || x === null || x === '') { if (optional) return undefined; bad(field, 'is required'); }
+    if (x === undefined || x === null || (typeof x === 'string' && !x.trim())) { if (optional) return undefined; bad(field, 'is required'); }
     const n = Number(x);
     if (!Number.isFinite(n) || n < min || n > max) bad(field, 'is not a valid number');
     return n;
@@ -45,7 +45,7 @@ const v = {
     if (x === undefined || x === null || x === '') { if (optional) return undefined; bad(field, 'is required'); }
     if (typeof x !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(x)) bad(field, 'must be a date (YYYY-MM-DD)');
     const d = new Date(x + 'T00:00:00.000Z');
-    if (Number.isNaN(d.getTime())) bad(field, 'is not a valid date');
+    if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== x) bad(field, 'is not a valid date');
     if (past && d > new Date()) bad(field, 'cannot be in the future');
     return d;
   },
@@ -60,6 +60,14 @@ const v = {
     if (!['http:', 'https:'].includes(u.protocol)) bad(field, 'must start with http or https');
     return s;
   },
+  imgUrl(x, field = 'image URL') {
+    const s = v.str(x, field, { max: 500 });
+    if (!s) return '';
+    if (/^img\/[a-z0-9/_-]+\.(?:jpg|jpeg|png|webp|svg|avif)$/i.test(s) && !s.includes('..')) return s;
+    let u; try { u = new URL(s); } catch (e) { bad(field, 'must be an https:// URL or local img/ path'); }
+    if (u.protocol !== 'https:') bad(field, 'must start with https://');
+    return s;
+  },
   bool: x => x === true || x === 'true' || x === 'on' || x === 1 || x === '1'
 };
 
@@ -72,7 +80,11 @@ function parseProfile(p = {}) {
     educationLevel: v.oneOf(p.educationLevel, 'educationLevel', L.EDUCATION),
     occupation: v.oneOf(p.occupation, 'occupation', L.OCCUPATION),
     annualFamilyIncome: v.num(p.annualFamilyIncome, 'annualFamilyIncome', { min: 0, max: 1e9 }),
-    gender: v.oneOf(p.gender, 'gender', L.GENDER)
+    gender: v.oneOf(p.gender, 'gender', L.GENDER),
+    areaType: v.oneOf(p.areaType, 'areaType', L.AREA_TYPES),
+    rationCard: v.oneOf(p.rationCard, 'rationCard', L.RATION_CARD),
+    socialCategory: v.oneOf(p.socialCategory, 'socialCategory', L.SOCIAL_CATEGORIES),
+    disabilityStatus: v.oneOf(p.disabilityStatus, 'disabilityStatus', L.DISABILITY_STATUS)
   };
 }
 const compact = o => Object.fromEntries(Object.entries(o).filter(([, x]) => x !== undefined));
@@ -88,16 +100,26 @@ function schemeDTO(s) {
   return {
     id: id(s), slug: s.slug, name: s.name, cat: s.category, summary: s.description || '', amount: s.amount || '', deadline: iso(s.deadline) || '',
     target: s.targetGroups || [], st: s.availableIn || 'All India', benefits: s.benefits || [], docs: s.documentsRequired || [], steps: s.applicationSteps || [],
-    faq: (s.faq || []).map(f => [f.question, f.answer]), url: s.officialUrl || '', kw: (s.keywords || []).join(' '), helpline: s.helpline || '', ministry: s.ministry || '', launched: s.launched || '', overview: s.overview || '', whoFor: s.whoFor || [], keyPoints: s.keyPoints || [], refs: (s.references || []).map(r => ({ label: r.label, url: r.url })),
+    faq: (s.faq || []).map(f => [f.question, f.answer]), url: s.officialUrl || '', bannerUrl: s.bannerUrl || '', kw: (s.keywords || []).join(' '), helpline: s.helpline || '', ministry: s.ministry || '', launched: s.launched || '', overview: s.overview || '', whoFor: s.whoFor || [], keyPoints: s.keyPoints || [], refs: (s.references || []).map(r => ({ label: r.label, url: r.url })),
     status: s.verificationStatus, verified: iso(s.lastVerifiedDate), interval: s.reviewIntervalDays || 180, nextReview: iso(s.nextReviewDate),
-    pub: !!s.isPublished, complete: !!s.rulesComplete, rules: (s.eligibilityRules || []).map(ruleDTO), notes: s.notes || ''
+    pub: !!s.isPublished, featured: !!s.isFeatured, complete: !!s.rulesComplete, rules: (s.eligibilityRules || []).map(ruleDTO), notes: s.notes || ''
   };
 }
 function profileDTO(p = {}) {
-  return { dateOfBirth: iso(p.dateOfBirth) || '', state: p.state || '', educationLevel: p.educationLevel || '', occupation: p.occupation || '', annualFamilyIncome: p.annualFamilyIncome ?? '', gender: p.gender || '' };
+  return {
+    dateOfBirth: iso(p.dateOfBirth) || '', state: p.state || '', educationLevel: p.educationLevel || '',
+    occupation: p.occupation || '', annualFamilyIncome: p.annualFamilyIncome ?? '', gender: p.gender || '',
+    areaType: p.areaType || '', rationCard: p.rationCard || '', socialCategory: p.socialCategory || '', disabilityStatus: p.disabilityStatus || ''
+  };
 }
 function userDTO(u) {
-  return { id: id(u), name: u.fullName || '', email: u.email, role: u.role, lang: u.preferredLanguage, profile: profileDTO(u.profile), saved: (u.savedSchemes || []).map(x => String(x.schemeId)) };
+  return {
+    id: id(u), name: u.fullName || '', email: u.email, role: u.role, lang: u.preferredLanguage || 'en',
+    avatarUrl: u.avatarUrl || '',
+    authProvider: u.authProvider || 'local',
+    hasPassword: u.authProvider !== 'google' || Boolean(u.passwordHash),
+    profile: profileDTO(u.profile), saved: (u.savedSchemes || []).map(x => String(x.schemeId))
+  };
 }
 // profile object used by the engine (Date + numbers), from a stored user profile
 const profileForEngine = (p = {}) => ({ dateOfBirth: p.dateOfBirth, state: p.state, educationLevel: p.educationLevel, occupation: p.occupation, annualFamilyIncome: p.annualFamilyIncome, gender: p.gender });
@@ -118,4 +140,15 @@ function clean(x, depth = 0) {
   return x;
 }
 
-module.exports = { HttpError, asyncHandler, v, parseProfile, compact, schemeDTO, userDTO, profileDTO, profileForEngine, iso, slugify, clean };
+function siteImagesDTO(doc) {
+  const toPlain = m => {
+    const out = {};
+    if (!m) return out;
+    const entries = m instanceof Map ? [...m.entries()] : Object.entries(m);
+    for (const [k, val] of entries) if (L.CATEGORIES.includes(k) && typeof val === 'string' && val.trim()) out[k] = val.trim();
+    return out;
+  };
+  return { categories: toPlain(doc && doc.categoryImages), banners: toPlain(doc && doc.bannerImages) };
+}
+
+module.exports = { HttpError, asyncHandler, v, parseProfile, compact, schemeDTO, userDTO, profileDTO, profileForEngine, siteImagesDTO, iso, slugify, clean };

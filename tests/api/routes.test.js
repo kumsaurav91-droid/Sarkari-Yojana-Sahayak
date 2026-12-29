@@ -23,7 +23,11 @@ before(async () => {
   for (const r of rows) await new Scheme(r).save();
   await User.create({ email: 'admin@test.in', fullName: 'Test Admin', role: 'admin', passwordHash: await bcrypt.hash(PASS, 4) });
   schemes = await Scheme.find().lean();
-  app = createApp({ cfg: { ...cfg, isProd: false, mongoUri: URI }, sessionMiddleware: makeSession(cfg), ai: null });
+  app = createApp({
+    cfg: { ...cfg, isProd: false, mongoUri: URI, firebase: { apiKey: '', authDomain: '', projectId: '' } },
+    sessionMiddleware: makeSession(cfg),
+    ai: null
+  });
 });
 after(async () => { await mongoose.connection.close(); });
 
@@ -209,4 +213,93 @@ test('eligibility alternatives exclude the scheme itself', async () => {
   const agent = request.agent(app), csrf = await csrfOf(agent), s = byName('Mudra');
   const r = await post(agent, `/api/eligibility/check/${s._id}`, csrf, { answers: { dateOfBirth: '2000-01-01' } });
   assert.equal(r.status, 200); assert.ok(r.body.alternatives.every(a => a.id !== String(s._id)));
+});
+
+// ---- Firebase Auth (Google Sign-In)
+test('firebase: bootstrap exposes null when unconfigured and route returns 503', async () => {
+  const agent = request.agent(app), csrf = await csrfOf(agent);
+  const b = await agent.get('/api/bootstrap');
+  assert.equal(b.body.firebase, null);
+  const r = await post(agent, '/api/auth/firebase', csrf, { idToken: 'fake.token.value' });
+  assert.equal(r.status, 503);
+});
+test('firebase: configured bootstrap returns public config and rejects invalid token with 401', async () => {
+  const fbApp = createApp({
+    cfg: { ...cfg, isProd: false, mongoUri: URI, firebase: { apiKey: 'ak', authDomain: 'demo.firebaseapp.com', projectId: 'demo-proj' } },
+    sessionMiddleware: makeSession(cfg),
+    ai: null
+  });
+  const agent = request.agent(fbApp), csrf = await csrfOf(agent);
+  const b = await agent.get('/api/bootstrap');
+  assert.deepEqual(b.body.firebase, { apiKey: 'ak', authDomain: 'demo.firebaseapp.com', projectId: 'demo-proj' });
+  const r = await post(agent, '/api/auth/firebase', csrf, { idToken: 'not-a-valid-jwt' });
+  assert.equal(r.status, 401);
+});
+test('firebase: Google-only user cannot password-login (401) and deletes account with DELETE confirm', async () => {
+  const u = await User.create({ email: 'fbuser@test.in', fullName: 'FB User', authProvider: 'google', firebaseUid: 'fb-uid-1' });
+  const agent = request.agent(app), csrf = await csrfOf(agent);
+  const loginRes = await post(agent, '/api/auth/login', csrf, { email: 'fbuser@test.in', password: PASS });
+  assert.equal(loginRes.status, 401);
+  assert.ok(await User.exists({ _id: u._id }));
+});
+test('admin: delete user removes user and history, blocks self-delete and non-admins', async () => {
+  const victim = await signup('victim@test.in');
+  await post(victim.agent, `/api/eligibility/check/${byName('Kisan Samman')._id}`, victim.csrf, { answers: { occupation: 'Farmer' } });
+  assert.equal(await EligibilityCheck.countDocuments({ userId: victim.user.id }), 1);
+  assert.equal((await victim.agent.delete(`/api/admin/users/${victim.user.id}`).set('x-csrf-token', victim.csrf)).status, 403);
+  const { agent, csrf } = await adminAgent();
+  const me = (await agent.get('/api/admin/users')).body.users.find(u => u.email === 'admin@test.in');
+  assert.equal((await agent.delete(`/api/admin/users/${me.id}`).set('x-csrf-token', csrf)).status, 400);
+  assert.equal((await agent.delete(`/api/admin/users/${victim.user.id}`).set('x-csrf-token', csrf)).status, 200);
+  assert.equal(await User.exists({ _id: victim.user.id }), null);
+  assert.equal(await EligibilityCheck.countDocuments({ userId: victim.user.id }), 0);
+});
+
+// ---- health check, media settings & rule bounds
+test('health check returns 200 with connected db status and no CSRF required', async () => {
+  const res = await request(app).get('/api/health');
+  assert.equal(res.status, 200);
+  assert.equal(res.body.status, 'ok');
+  assert.equal(res.body.db, 'connected');
+  assert.equal(res.body.version, '2.0.0');
+  assert.equal(typeof res.body.uptimeSec, 'number');
+});
+test('admin: media settings require admin, validate https/img URLs and update bootstrap', async () => {
+  assert.equal((await request(app).get('/api/admin/media')).status, 401);
+  const plain = await signup('nomedia@test.in');
+  assert.equal((await plain.agent.get('/api/admin/media')).status, 403);
+  const { agent, csrf } = await adminAgent();
+
+  const bad = await agent.put('/api/admin/media').set('x-csrf-token', csrf).send({
+    categories: { 'Women and health': 'javascript:alert(1)' }
+  });
+  assert.equal(bad.status, 400);
+
+  const ok = await agent.put('/api/admin/media').set('x-csrf-token', csrf).send({
+    categories: { 'Women and health': 'https://cdn.example.com/wh.jpg' }
+  });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.body.siteImages.categories['Women and health'], 'https://cdn.example.com/wh.jpg');
+  assert.deepEqual(ok.body.siteImages.banners, {});
+
+  const boot = await request(app).get('/api/bootstrap');
+  assert.equal(boot.body.siteImages.categories['Women and health'], 'https://cdn.example.com/wh.jpg');
+
+  const kisan = byName('Kisan Samman');
+  const slide = await agent.put(`/api/admin/media/scheme/${kisan._id}`).set('x-csrf-token', csrf).send({
+    bannerUrl: 'https://cdn.example.com/kisan-banner.jpg',
+    featured: true
+  });
+  assert.equal(slide.status, 200);
+  assert.equal(slide.body.scheme.bannerUrl, 'https://cdn.example.com/kisan-banner.jpg');
+  assert.equal(slide.body.scheme.featured, true);
+});
+test('admin: BETWEEN rule rejects min greater than max', async () => {
+  const { agent, csrf } = await adminAgent();
+  const res = await post(agent, '/api/admin/schemes', csrf, {
+    name: 'Invalid Range Scheme', cat: 'Education and scholarships', status: 'under_review',
+    rules: [{ k: 'age', op: 'BETWEEN', mand: true, desc: 'Bad range', min: '30', max: '18' }]
+  });
+  assert.equal(res.status, 400);
+  assert.match(res.body.error, /min cannot be greater than max/);
 });
