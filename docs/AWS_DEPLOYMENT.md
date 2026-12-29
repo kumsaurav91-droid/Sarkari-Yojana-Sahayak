@@ -1,6 +1,6 @@
 # AWS Deployment Guide
 
-Complete step-by-step guide for deploying **Sarkari Yojana Sahayak (v2.0)** to **AWS**.
+Complete step-by-step guide for deploying **Sarkari Yojana Sahayak (v2.1)** to **AWS**.
 
 Because the Express server in [src/app.js](../src/app.js) serves both the static frontend (`public/`) and the JSON API (`/api/*`) from a single Node.js process, you only need **one compute service** plus **MongoDB**. You do **not** need separate frontend hosting (such as AWS Amplify or S3 website hosting).
 

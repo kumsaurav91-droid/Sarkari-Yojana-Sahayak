@@ -1,4 +1,4 @@
-# API reference (v2.0)
+# API reference (v2.1)
 
 JSON over HTTP. All `POST`, `PUT` and `DELETE` requests require the header `x-csrf-token` (returned by `GET /api/bootstrap` and refreshed on login/register). Cookies: `sys.sid` (`HttpOnly`, `SameSite=Lax`). Errors return `{ "error": "message" }` with status `400` invalid input, `401` not logged in, `403` not allowed, `404` not found, `409` conflict, `429` rate limited, `503` optional provider unconfigured, or `500` generic error.
 

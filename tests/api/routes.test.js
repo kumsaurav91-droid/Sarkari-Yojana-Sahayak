@@ -261,7 +261,7 @@ test('health check returns 200 with connected db status and no CSRF required', a
   assert.equal(res.status, 200);
   assert.equal(res.body.status, 'ok');
   assert.equal(res.body.db, 'connected');
-  assert.equal(res.body.version, '2.0.0');
+  assert.equal(res.body.version, '2.1.0');
   assert.equal(typeof res.body.uptimeSec, 'number');
 });
 test('admin: media settings require admin, validate https/img URLs and update bootstrap', async () => {

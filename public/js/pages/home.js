@@ -84,14 +84,14 @@ onReady(()=>{
       <i aria-hidden="true"></i>
       <span><b>${verifiedCount}</b> verified</span>
     </div>
-    <div class="fb-upd" id="fb-upd" aria-live="polite">
+    ${updates.length?`<div class="fb-upd" id="fb-upd" aria-live="polite">
       <span class="fb-upd-lbl" id="fb-upd-lbl">${esc(updates[0].label)}</span>
       <a class="fb-upd-link" id="fb-upd-link" href="${updates[0].url}">${esc(updates[0].name)}</a>
       ${updates.length>1?`<span class="fb-upd-nav">
         <button type="button" id="fb-upd-prev" aria-label="Previous update">‹</button>
         <button type="button" id="fb-upd-next" aria-label="Next update">›</button>
       </span>`:''}
-    </div>
+    </div>`:''}
   </div>
 </div>
 

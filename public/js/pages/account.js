@@ -2,11 +2,12 @@
 // All history comes from the server and is private to the logged-in user.
 onReady(async()=>{
   const g=gate(),tab=Q.get('tab')||'overview';
-  if(g){mount(pageHead({title:'My account'})+g);return}
+  if(g){mount(`<div class="acc-gate">${pageHead({title:'My account'})}${g}</div>`);return}
   const u=me();let checks=[],runs=[];
   try{[checks,runs]=await Promise.all([API.get('/api/history/eligibility').then(r=>r.checks),API.get('/api/history/recommendations').then(r=>r.runs)])}catch(e){}
 
   const IC={
+    account:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9.5C7.5 20.5 4 17 4 12V7l8-4z"/></svg>',
     overview:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
     saved:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
     checks:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>',
@@ -112,45 +113,42 @@ ${runs.length?`<div class="stack" style="gap:12px">${runs.map(x=>`<div class="ca
     profile(){
       const p=u.profile,filled=filledCount(p),pct=pctOf(p);
       const ageTxt=ageFromDob(p.dateOfBirth);
-      return`<div class="section-head"><h1>Profile</h1><a class="btn o sm" href="recommendations.html">Check recommendations →</a></div>
+      return`<div class="section-head acc-page-head"><div><h1>Profile</h1><p class="muted small" style="margin:2px 0 0">Used to auto-fill eligibility checks and personalize scheme recommendations.</p></div><a class="btn o sm" href="recommendations.html">Check recommendations →</a></div>
 <div class="card acc-hero" style="margin-bottom:var(--s4)">
   ${avatarEl()}
   <div class="acc-hero-info">
-    <div class="acc-hero-top"><h3>${esc(u.name)}</h3><span class="chip xs ok">${u.role==='admin'?'Admin':'Citizen'}</span>${providerBadge()}</div>
-    <p class="muted small" style="margin:2px 0 0">${esc(u.email)} · <span id="prof-pct-txt">${pct}% complete (${filled}/${PK.length} details)</span></p>
+    <div class="acc-hero-top"><h3>${esc(u.name)}</h3><span class="chip xs ok">${u.role==='admin'?'Admin':'Citizen'}</span>${providerBadge()}<span class="acc-pct-pill" id="prof-pct-pill">${pct}% ready</span></div>
+    <p class="muted small" style="margin:4px 0 0">${esc(u.email)} · <span id="prof-pct-txt">${pct}% complete (${filled}/${PK.length} details)</span></p>
     <div class="bar acc-bar"><i id="prof-pct-bar" style="width:${pct}%"></i></div>
   </div>
 </div>
 <form id="pf" class="acc-form-wrap">
   <div id="msg" class="err" role="alert"></div>
-  <section class="card adm-sec">
-    <div class="adm-sec-head"><b>1</b><h3>Personal details</h3></div>
+  <section class="card adm-sec acc-sec">
+    <div class="adm-sec-head"><b>1</b><h3>Personal details</h3><span class="acc-sec-tag">Core profile</span></div>
     <div class="field-row">
       ${field('Full name','name','text',u.name,'maxlength="100" required')}
       <div class="field"><label for="f-email-ro">Email address</label><input id="f-email-ro" type="email" value="${esc(u.email)}" disabled><div class="help">Managed by ${esc(providerLabel())}.</div></div>
     </div>
-    <div class="field-row">
-      <div class="field"><label for="f-dateOfBirth">Date of birth</label><input id="f-dateOfBirth" name="dateOfBirth" type="date" value="${esc(p.dateOfBirth||'')}"><div class="help" id="dob-age">${esc(ageTxt||'Used only to evaluate age-based schemes.')}</div></div>
+    <div class="field-row acc-row-3">
+      <div class="field"><label for="f-dateOfBirth">Date of birth</label><input id="f-dateOfBirth" name="dateOfBirth" type="date" value="${esc(p.dateOfBirth||'')}"><div class="help" id="dob-age">${esc(ageTxt||'Used only for age-based schemes.')}</div></div>
       ${sel('Gender','gender',OPT.gender,p.gender)}
-    </div>
-    <div class="field-row">
-      <div class="field"><label for="f-lang">Preferred language</label><select id="f-lang" name="lang"><option value="en" ${(u.lang||I18n.get())==='en'?'selected':''}>English</option><option value="hi" ${(u.lang||I18n.get())==='hi'?'selected':''}>हिंदी (Hindi)</option></select><div class="help">Saved to your account across devices.</div></div>
-      <div class="field"></div>
+      <div class="field"><label for="f-lang">Preferred language</label><select id="f-lang" name="lang"><option value="en" ${(u.lang||I18n.get())==='en'?'selected':''}>English</option><option value="hi" ${(u.lang||I18n.get())==='hi'?'selected':''}>हिंदी (Hindi)</option></select><div class="help">Synced across devices.</div></div>
     </div>
   </section>
-  <section class="card adm-sec">
-    <div class="adm-sec-head"><b>2</b><h3>Location, education &amp; income</h3></div>
+  <section class="card adm-sec acc-sec">
+    <div class="adm-sec-head"><b>2</b><h3>Location, education &amp; income</h3><span class="acc-sec-tag">Eligibility matching</span></div>
     <div class="field-row">
       ${sel('State / UT of residence','state',OPT.state,p.state)}
       ${sel('Education level','educationLevel',OPT.educationLevel,p.educationLevel)}
     </div>
     <div class="field-row">
       ${sel('Occupation','occupation',OPT.occupation,p.occupation)}
-      ${field('Annual family income (₹)','annualFamilyIncome','number',p.annualFamilyIncome,'min="0"','Optional. Leave blank if you prefer not to share.')}
+      ${field('Annual family income (₹)','annualFamilyIncome','number',p.annualFamilyIncome,'min="0" placeholder="e.g. 250000"','Optional. Leave blank if you prefer not to share.')}
     </div>
   </section>
-  <section class="card adm-sec">
-    <div class="adm-sec-head"><b>3</b><h3>Additional scheme details (optional)</h3></div>
+  <section class="card adm-sec acc-sec">
+    <div class="adm-sec-head"><b>3</b><h3>Additional scheme details</h3><span class="acc-sec-tag">Optional</span></div>
     <div class="field-row">
       ${sel('Area type','areaType',OPT.areaType,p.areaType)}
       ${sel('BPL / Ration card','rationCard',OPT.rationCard,p.rationCard)}
@@ -160,7 +158,7 @@ ${runs.length?`<div class="stack" style="gap:12px">${runs.map(x=>`<div class="ca
       ${sel('Disability / PwD status','disabilityStatus',OPT.disabilityStatus,p.disabilityStatus)}
     </div>
   </section>
-  <div class="adm-note" style="margin:0"><b>Privacy guarantee:</b> We never ask for Aadhaar numbers, PAN cards, bank account numbers, caste certificates or PDF documents. All fields above are optional and stored privately in your account.</div>
+  <div class="adm-note acc-privacy-note"><b>Privacy guarantee:</b> We never ask for Aadhaar numbers, PAN cards, bank account numbers, caste certificates or PDF documents. All fields above are optional and stored privately in your account.</div>
   <div class="acc-save-bar">
     <span class="muted small" id="prof-dirty">All changes saved.</span>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -213,15 +211,15 @@ ${runs.length?`<div class="stack" style="gap:12px">${runs.map(x=>`<div class="ca
     }
   };
 
-  const draw=()=>mount(pageHead({trail:[['Home','index.html'],['My account','account.html']],title:'My account'}).replace(/<h1>.*?<\/h1>/,'')+
+  const draw=()=>mount(
 `<div class="acc-shell">
-  <nav class="card acc-nav" aria-label="Account">
-    <div class="acc-nav-head"><span class="adm-nav-title">My account</span></div>
+  <nav class="adm-nav acc-nav" aria-label="Account">
+    <div class="adm-nav-head"><span class="adm-nav-ic" aria-hidden="true">${IC.account}</span><span class="adm-nav-title">My account</span></div>
     <div class="adm-nav-list">
-      ${M.map(m=>`<a class="${m[0]===tab?'on':''}" href="account.html?tab=${m[0]}"><span class="adm-nav-ic" aria-hidden="true">${IC[m[0]]}</span><span class="adm-nav-lbl">${m[1]}</span>${m[2]>0?`<span class="nav-cnt">${m[2]}</span>`:''}</a>`).join('')}
+      ${M.map(m=>`<a class="${m[0]===tab?'on':''}" href="account.html?tab=${m[0]}" title="${m[1]}"><span class="adm-nav-ic" aria-hidden="true">${IC[m[0]]}</span><span class="adm-nav-lbl">${m[1]}</span>${m[2]>0?`<span class="nav-cnt">${m[2]}</span>`:''}</a>`).join('')}
     </div>
   </nav>
-  <section class="acc-main">${(T[tab]||T.overview)()}</section>
+  <section class="admin-main acc-main"><div class="acc-content">${(T[tab]||T.overview)()}</div></section>
 </div>`);
 
   draw();
@@ -229,14 +227,15 @@ ${runs.length?`<div class="stack" style="gap:12px">${runs.map(x=>`<div class="ca
 
   const bindProfileLive=()=>{
     const pf=$('#pf');if(!pf)return;
-    const dob=$('#f-dateOfBirth'),ageEl=$('#dob-age'),dirty=$('#prof-dirty'),bar=$('#prof-pct-bar'),txt=$('#prof-pct-txt');
+    const dob=$('#f-dateOfBirth'),ageEl=$('#dob-age'),dirty=$('#prof-dirty'),bar=$('#prof-pct-bar'),txt=$('#prof-pct-txt'),pill=$('#prof-pct-pill');
     const updateMeta=()=>{
-      if(ageEl&&dob){ageEl.textContent=ageFromDob(dob.value)||'Used only to evaluate age-based schemes.'}
+      if(ageEl&&dob){ageEl.textContent=ageFromDob(dob.value)||'Used only for age-based schemes.'}
       const fd=Object.fromEntries(new FormData(pf));
       const f=PK.filter(k=>fd[k]!==''&&fd[k]!==undefined).length;
       const pc=Math.round((f/PK.length)*100);
       if(bar)bar.style.width=pc+'%';
       if(txt)txt.textContent=`${pc}% complete (${f}/${PK.length} details)`;
+      if(pill)pill.textContent=`${pc}% ready`;
     };
     pf.addEventListener('input',()=>{if(dirty)dirty.textContent='Unsaved changes.';updateMeta()});
     pf.addEventListener('change',()=>{if(dirty)dirty.textContent='Unsaved changes.';updateMeta()});
