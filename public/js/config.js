@@ -8,7 +8,7 @@ const SITE={
   phone:'Available via email or contact form',
   address:'Greater Noida, Uttar Pradesh, India',
   grievance:'Project Maintainer (sarkariyojanasahayak.project@gmail.com)',
-  website:'Sarkari Yojana Sahayak (v2.0)',
+  website:'Sarkari Yojana Sahayak (v2.1)',
   updated:'28 December 2026',
-  version:'2.0'
+  version:'2.1'
 };

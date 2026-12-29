@@ -53,10 +53,8 @@ onReady(async()=>{
     users:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 5a3 3 0 0 1 0 6M18 14.5c2 .6 3.5 2.4 3.5 5.5"/></svg>',
     messages:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>',
     logs:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>',
-    collapse:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 6l-6 6 6 6"/></svg>'
+    panel:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9.5C7.5 20.5 4 17 4 12V7l8-4z"/></svg>'
   };
-  const collapsedKey='sys_adm_col';
-  const isCollapsed=localStorage.getItem(collapsedKey)==='1';
   let navCounts={review:0,unread:0};
   const syncNavBadges=()=>{
     const rvLink=$('nav.adm-nav a[href="admin.html?tab=review"]');
@@ -590,11 +588,11 @@ ${schemeTable(q.schemes.slice(0,10))}`;
 
   let body;
   try{body=await (V[tab]||V.dashboard)()}catch(err){body=`<div class="notice red"><b>Could not load</b><p>${esc(err.message)}</p></div>`}
-  mount(`<div class="adm-shell${isCollapsed?' is-collapsed':''}" id="adm-shell">
+  mount(`<div class="adm-shell" id="adm-shell">
   <nav class="adm-nav" aria-label="Admin">
     <div class="adm-nav-head">
+      <span class="adm-nav-ic" aria-hidden="true">${IC.panel}</span>
       <span class="adm-nav-title">Admin panel</span>
-      <button type="button" class="adm-col-btn" id="adm-col-btn" aria-label="${isCollapsed?'Expand sidebar':'Minimize sidebar'}" aria-expanded="${!isCollapsed}" title="${isCollapsed?'Expand sidebar':'Minimize sidebar'}">${IC.collapse}</button>
     </div>
     <div class="adm-nav-list">
       ${M.map(m=>`<a class="${m[0]===tab?'on':''}" href="admin.html?tab=${m[0]}" title="${m[1]}"><span class="adm-nav-ic" aria-hidden="true">${IC[m[0]]}</span><span class="adm-nav-lbl">${m[1]}</span></a>`).join('')}
@@ -602,17 +600,6 @@ ${schemeTable(q.schemes.slice(0,10))}`;
   </nav>
   <section class="admin-main"><div class="adm-content">${body}</div></section>
 </div>`);
-  const colBtn=$('#adm-col-btn'),shellEl=$('#adm-shell');
-  if(colBtn&&shellEl){
-    colBtn.addEventListener('click',()=>{
-      const next=!shellEl.classList.contains('is-collapsed');
-      shellEl.classList.toggle('is-collapsed',next);
-      colBtn.setAttribute('aria-expanded',String(!next));
-      colBtn.setAttribute('aria-label',next?'Expand sidebar':'Minimize sidebar');
-      colBtn.setAttribute('title',next?'Expand sidebar':'Minimize sidebar');
-      try{localStorage.setItem(collapsedKey,next?'1':'0')}catch(e){}
-    });
-  }
   syncNavBadges();
   if(tab!=='dashboard'){
     API.get('/api/admin/summary').then(s=>{navCounts={review:navCounts.review||(s.underReview||0)+(s.needsVerification||0)+(s.overdue||0),unread:s.unreadMessages??0};syncNavBadges()}).catch(()=>{});

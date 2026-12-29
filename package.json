@@ -1,6 +1,6 @@
 {
   "name": "sarkari-yojana-sahayak",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Personalised Central Government scheme discovery: explainable rule-based eligibility, ranked recommendations and a grounded Hindi/English/Hinglish chatbot.",
   "private": true,
   "license": "MIT",

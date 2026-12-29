@@ -237,6 +237,9 @@ const Layout={
     if(page==='admin'){
       return`${S.offline?'<div class="notice red" style="margin:0"><b>Cannot reach the server.</b><p>Please check that the server is running and refresh the page.</p></div>':''}<header class="top adm-top"><div class="container">${this.logo()}<span class="adm-top-badge">Admin console</span><div class="auth"><a class="btn o sm" href="index.html" target="_blank" rel="noopener">View site ↗</a>${u?this.userMenu(u,true):''}</div></div></header>`;
     }
+    if(page==='account'){
+      return`${S.offline?'<div class="notice red" style="margin:0"><b>Cannot reach the server.</b><p>Please check that the server is running and refresh the page.</p></div>':''}<header class="top adm-top"><div class="container">${this.logo()}<span class="adm-top-badge">My account</span><div class="auth"><a class="btn o sm" href="index.html">← Back to site</a>${u?this.userMenu(u,false):'<a class="btn sm" href="login.html">Login</a>'}</div></div></header>`;
+    }
     return`${S.offline?'<div class="notice red" style="margin:0"><b>Cannot reach the server.</b><p>Please check that the server is running and refresh the page.</p></div>':''}<div class="strip"><div class="container"><span>Independent project. Not an official government website.</span><span class="langs"><button data-lang="hi">हिंदी</button>|<button data-lang="en">English</button></span></div></div>
 <header class="top">
   <div class="hd-bar"><div class="container">
@@ -317,7 +320,7 @@ const Layout={
     const ok=localStorage.getItem('sys_cookie')==='1';ck.innerHTML=ok?'':'<div class="cookie"><span>We use a session cookie to keep you logged in. <a href="privacy.html#cookies">Learn more</a></span><button class="btn sm" data-cookie>OK</button></div>';
     document.body.classList.toggle('has-cookie',!ok);
     let w=$('#widget');if(!w){w=document.createElement('div');w.id='widget';document.body.appendChild(w)}
-    if(this.file()==='chat.html'||document.body.dataset.page==='admin')w.innerHTML='';else{w.innerHTML=this.widget();this.fillWidget()}
+    if(this.file()==='chat.html'||document.body.dataset.page==='admin'||document.body.dataset.page==='account')w.innerHTML='';else{w.innerHTML=this.widget();this.fillWidget()}
     this.fillSite();this.syncLang();if($('.doc-body'))Legal.init();I18n.apply();
   },
   fillWidget(){const m=$('#wmsgs');if(m){m.innerHTML=Chat.html();m.scrollTop=m.scrollHeight}},
